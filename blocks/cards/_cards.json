@@ -39,7 +39,7 @@
           "component": "richtext",
           "name": "text",
           "value": "",
-          "label": "Text",
+          "label": "Title",
           "valueType": "string"
         },
         {

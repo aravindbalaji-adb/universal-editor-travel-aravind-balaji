@@ -10,12 +10,11 @@ export default function decorate(block) {
     while (row.firstElementChild) li.append(row.firstElementChild);
     [...li.children].forEach((div) => {
       if (div.children.length === 2 && div.querySelector('picture')) div.className = 'cards-card-image';
+      else if (div.querySelector('h1, h2, h3, h4, h5, h6')) div.className = 'cards-card-header';
       else if (div.children.length === 1) {
         div.className = 'cards-card-body';
       }
-      else {
-        div.className = 'cards-card-header'
-      }
+      else div.className = 'cards-card-body';
     });
     ul.append(li);
   });
