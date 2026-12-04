@@ -51,7 +51,7 @@
         },
         {
           "component": "richtext",
-          "name": "text",
+          "name": "description",
           "value": "",
           "label": "Text",
           "valueType": "string"
