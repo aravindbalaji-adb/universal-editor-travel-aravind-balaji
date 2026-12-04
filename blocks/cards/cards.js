@@ -9,13 +9,14 @@ export default function decorate(block) {
     moveInstrumentation(row, li);
     while (row.firstElementChild) li.append(row.firstElementChild);
     [...li.children].forEach((div) => {
+      console.log("div.children: ", div.children);
       if (div.children.length === 1 && div.querySelector('picture')){
          div.className = 'cards-card-image';
       }
       else if (div.children.length === 2) { 
         div.className = 'cards-card-body';  
       }
-      else {
+       else if (div.children.length === 0) { 
         div.className = 'cards-card-header';
       }
     });
