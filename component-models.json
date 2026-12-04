@@ -145,13 +145,6 @@
     "id": "card",
     "fields": [
       {
-        "component": "richtext",
-        "name": "text",
-        "value": "",
-        "label": "Title",
-        "valueType": "string"
-      },
-      {
         "component": "reference",
         "valueType": "string",
         "name": "image",
@@ -160,7 +153,7 @@
       },
       {
         "component": "richtext",
-        "name": "description",
+        "name": "text",
         "value": "",
         "label": "Text",
         "valueType": "string"
