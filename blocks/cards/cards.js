@@ -11,13 +11,13 @@ export default function decorate(block) {
     [...li.children].forEach((div) => {
       if (div.children.length === 2 && div.querySelector('picture')) div.className = 'cards-card-image';
       else if (div.querySelector('h1, h2, h3, h4, h5, h6')) {
-        div.className = 'cards-card-header';
+        div.className = 'cards-card-images';
       }
-      else if (div.children.length === 1) {
-        div.className = 'cards-card-body';
+      else if (div.children.length === 1) { 
+        div.className = 'cards-card-body';  
       }
       else {
-        div.className = 'cards-card-body';
+        div.className = 'cards-card-header';
       }
     });
     ul.append(li);
