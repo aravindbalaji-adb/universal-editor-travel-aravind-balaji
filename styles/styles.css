@@ -17,6 +17,8 @@
   --dark-color: #505050;
   --text-color: #131313;
   --link-color: #3b63fb;
+  --mobile-breakpoint: 767px;
+  --tablet-breakpoint: 1023px;
   --link-hover-color: #1d3ecf;
 
   /* fonts */
