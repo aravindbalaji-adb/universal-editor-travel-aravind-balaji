@@ -116,6 +116,29 @@
             "value": "secondary"
           }
         ]
+      },
+      {
+        "component": "select",
+        "name": "size",
+        "label": "Sizes",
+        "options": [
+          {
+            "name": "default",
+            "value": ""
+          },
+          {
+            "name": "sm",
+            "value": "Small"
+          },
+          {
+            "name": "md",
+            "value": "Medium"
+          },
+          {
+            "name": "lg",
+            "value": "Large"
+          }
+        ]
       }
     ]
   },
