@@ -190,62 +190,24 @@
     ]
   },
   {
-    "id": "hero-banner",
-    "fields": [
-      {
-        "component": "reference",
-        "name": "image",
-        "label": "Background Image",
-        "valueType": "string",
-        "multi": false
-      },
-      {
-        "component": "text",
-        "name": "eyebrow",
-        "label": "Eyebrow",
-        "valueType": "string"
-      },
-      {
-        "component": "text",
-        "name": "heading",
-        "label": "H1 Heading",
-        "valueType": "string"
-      },
-      {
-        "component": "richtext",
-        "name": "description",
-        "label": "Description",
-        "valueType": "string"
-      },
-      {
-        "component": "text",
-        "name": "primaryCtaLabel",
-        "label": "Primary CTA Label",
-        "valueType": "string"
-      },
-      {
-        "component": "aem-content",
-        "name": "primaryCtaLink",
-        "label": "Primary CTA Link",
-        "valueType": "string"
-      },
-      {
-        "component": "text",
-        "name": "secondaryCtaLabel",
-        "label": "Secondary CTA Label",
-        "valueType": "string"
-      },
-      {
-        "component": "aem-content",
-        "name": "secondaryCtaLink",
-        "label": "Secondary CTA Link",
-        "valueType": "string"
-      }
-    ]
-  },
-  {
     "id": "hero",
     "fields": [
+      {
+        "component": "select",
+        "name": "variant",
+        "label": "Style",
+        "value": "default",
+        "options": [
+          {
+            "name": "Default",
+            "value": "default"
+          },
+          {
+            "name": "Hero Banner",
+            "value": "hero-banner"
+          }
+        ]
+      },
       {
         "component": "reference",
         "valueType": "string",
@@ -265,6 +227,49 @@
         "name": "text",
         "value": "",
         "label": "Text",
+        "valueType": "string"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "eyebrow",
+        "label": "Eyebrow"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "heading",
+        "label": "Banner Heading"
+      },
+      {
+        "component": "richtext",
+        "name": "description",
+        "label": "Banner Description",
+        "value": "",
+        "valueType": "string"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "primaryCtaLabel",
+        "label": "Primary CTA Label"
+      },
+      {
+        "component": "aem-content",
+        "name": "primaryCtaLink",
+        "label": "Primary CTA Link",
+        "valueType": "string"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "secondaryCtaLabel",
+        "label": "Secondary CTA Label"
+      },
+      {
+        "component": "aem-content",
+        "name": "secondaryCtaLink",
+        "label": "Secondary CTA Link",
         "valueType": "string"
       }
     ]

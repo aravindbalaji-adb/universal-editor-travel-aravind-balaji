@@ -1,5 +1,5 @@
 /* ============================================
-   HERO BANNER
+   HERO BANNER VARIANT
    Default: Desktop 1280px+
 ============================================ */
 
@@ -121,7 +121,6 @@
     var(--space-0)
     var(--space-0)
     var(--space-3);
-
   color: var(--color-brand-200);
   font-size: var(--body-font-size-m);
   font-weight: var(--font-weight-bold);
@@ -138,14 +137,12 @@
 .hero-banner .hero-banner-heading {
   margin: var(--space-0);
   max-width: var(--hero-banner-copy-width);
-
   color: var(--color-text-inverse);
   font-family: var(--heading-font-family);
   font-size: var(--heading-font-size-xxl);
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-tight);
   letter-spacing: -0.025em;
-
   text-wrap: balance;
 }
 
@@ -159,14 +156,11 @@
     var(--space-5)
     var(--space-0)
     var(--space-0);
-
   max-width: var(--hero-banner-copy-width);
-
   color: var(--color-text-inverse);
   font-size: var(--body-font-size-l);
   font-weight: var(--font-weight-regular);
   line-height: var(--line-height-normal);
-
   text-wrap: pretty;
 }
 
@@ -179,9 +173,7 @@
   display: flex;
   flex-flow: row wrap;
   align-items: center;
-
   gap: var(--space-3);
-
   margin-top: var(--space-8);
 }
 
@@ -192,29 +184,21 @@
 
 .hero-banner .hero-banner-cta:any-link {
   box-sizing: border-box;
-
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
   min-height: var(--button-height-lg);
-
   padding:
     var(--button-padding-y-lg)
     var(--button-padding-x-lg);
-
   border: 0.125rem solid transparent;
   border-radius: var(--button-border-radius);
-
   font-size: var(--button-font-size-lg);
   font-weight: var(--button-font-weight);
   line-height: var(--line-height-tight);
-
   text-align: center;
   text-decoration: none;
-
   cursor: pointer;
-
   transition:
     background-color 160ms ease,
     border-color 160ms ease,
@@ -241,7 +225,6 @@
   border-color: var(--color-action-hover);
   background-color: var(--color-action-hover);
   color: var(--color-action-text);
-
   text-decoration: none;
   transform: translateY(-0.125rem);
 }
@@ -253,7 +236,6 @@
   border-color: var(--color-action-active);
   background-color: var(--color-action-active);
   color: var(--color-action-text);
-
   transform: translateY(0);
 }
 
@@ -275,7 +257,6 @@
   border-color: var(--color-neutral-0);
   background-color: var(--color-neutral-0);
   color: var(--color-neutral-900);
-
   text-decoration: none;
   transform: translateY(-0.125rem);
 }
@@ -287,7 +268,6 @@
   border-color: var(--color-neutral-100);
   background-color: var(--color-neutral-100);
   color: var(--color-neutral-900);
-
   transform: translateY(0);
 }
 
@@ -299,7 +279,6 @@
 .hero-banner .hero-banner-cta:focus-visible {
   outline: 0.1875rem solid var(--color-focus);
   outline-offset: 0.1875rem;
-
   box-shadow: var(--shadow-focus);
 }
 
@@ -310,7 +289,6 @@
 
 .hero-banner .hero-banner-fallback {
   margin: var(--space-0);
-
   color: var(--color-text-inverse);
   font-size: var(--body-font-size-l);
   font-weight: var(--font-weight-regular);
@@ -323,7 +301,7 @@
    <= 1279px
 ============================================ */
 
-@media (max-width: 1279px) {
+@media (width <= 1279px) {
   .hero-banner {
     --hero-banner-min-height: 40rem;
     --hero-banner-copy-width: 38rem;
@@ -340,7 +318,7 @@
    <= 1023px
 ============================================ */
 
-@media (max-width: 1023px) {
+@media (width <= 1023px) {
   .hero-banner {
     --hero-banner-min-height: 36rem;
     --hero-banner-copy-width: 34rem;
@@ -365,7 +343,7 @@
    <= 767px
 ============================================ */
 
-@media (max-width: 767px) {
+@media (width <= 767px) {
   .hero-banner {
     --hero-banner-min-height: 32rem;
     --hero-banner-copy-width: 100%;
@@ -373,7 +351,6 @@
 
   .hero-banner .hero-banner-body {
     width: calc(100% - (2 * var(--container-padding)));
-
     padding-block:
       var(--space-10)
       var(--space-12);
@@ -405,10 +382,8 @@
   .hero-banner .hero-banner-actions {
     flex-direction: column;
     align-items: stretch;
-
     width: 100%;
     max-width: 100%;
-
     gap: var(--space-3);
     margin-top: var(--space-6);
   }
