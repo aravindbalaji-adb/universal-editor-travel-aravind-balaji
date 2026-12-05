@@ -65,7 +65,7 @@
 @media (max-width: 767px) {
   .introductory {
     flex-direction: column;
-  align-items: stretch;
+    align-items: stretch;
     gap: 1.5rem;
     padding: 1rem;
   }
