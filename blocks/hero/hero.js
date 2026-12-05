@@ -155,8 +155,9 @@ function createFallback() {
   return fallback;
 }
 
-function decorateDefaultHero(block, rows) {
-  if (rows[0]?.textContent?.trim()) rows[0].remove();
+function decorateDefaultHero(block, rows, hasVariantRow) {
+  if (hasVariantRow) rows[0].remove();
+  rows.slice(4).forEach((row) => row.remove());
 
   const image = block.querySelector('img');
   const imageAlt = getText(block.children[1]);
@@ -266,14 +267,17 @@ export default function decorate(block) {
   const variant = getText(getRow(rows, 'variant'))
     .toLowerCase()
     .replace(/\s+/g, '-');
+  const hasVariantRow = variant === 'default' || variant === 'hero-banner';
 
   if (variant === 'hero-banner') {
     block.classList.add('hero-banner');
+  } else if (hasVariantRow) {
+    block.classList.remove('hero-banner');
   }
 
   if (block.classList.contains('hero-banner')) {
     decorateHeroBanner(block);
   } else {
-    decorateDefaultHero(block, rows);
+    decorateDefaultHero(block, rows, hasVariantRow);
   }
 }

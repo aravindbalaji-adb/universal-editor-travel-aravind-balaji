@@ -48,57 +48,129 @@
           "valueType": "string",
           "name": "imageAlt",
           "label": "Alt",
-          "value": ""
+          "value": "",
+          "condition": {
+            "===": [
+              {
+                "var": "variant"
+              },
+              "default"
+            ]
+          }
         },
         {
           "component": "richtext",
           "name": "text",
           "value": "",
           "label": "Text",
-          "valueType": "string"
+          "valueType": "string",
+          "condition": {
+            "===": [
+              {
+                "var": "variant"
+              },
+              "default"
+            ]
+          }
         },
         {
           "component": "text",
           "valueType": "string",
           "name": "eyebrow",
-          "label": "Eyebrow"
+          "label": "Eyebrow",
+          "condition": {
+            "===": [
+              {
+                "var": "variant"
+              },
+              "hero-banner"
+            ]
+          }
         },
         {
           "component": "text",
           "valueType": "string",
           "name": "heading",
-          "label": "Banner Heading"
+          "label": "Banner Heading",
+          "condition": {
+            "===": [
+              {
+                "var": "variant"
+              },
+              "hero-banner"
+            ]
+          }
         },
         {
           "component": "richtext",
           "name": "description",
           "value": "",
           "label": "Banner Description",
-          "valueType": "string"
+          "valueType": "string",
+          "condition": {
+            "===": [
+              {
+                "var": "variant"
+              },
+              "hero-banner"
+            ]
+          }
         },
         {
           "component": "text",
           "valueType": "string",
           "name": "primaryCtaLabel",
-          "label": "Primary CTA Label"
+          "label": "Primary CTA Label",
+          "condition": {
+            "===": [
+              {
+                "var": "variant"
+              },
+              "hero-banner"
+            ]
+          }
         },
         {
           "component": "aem-content",
           "name": "primaryCtaLink",
           "label": "Primary CTA Link",
-          "valueType": "string"
+          "valueType": "string",
+          "condition": {
+            "===": [
+              {
+                "var": "variant"
+              },
+              "hero-banner"
+            ]
+          }
         },
         {
           "component": "text",
           "valueType": "string",
           "name": "secondaryCtaLabel",
-          "label": "Secondary CTA Label"
+          "label": "Secondary CTA Label",
+          "condition": {
+            "===": [
+              {
+                "var": "variant"
+              },
+              "hero-banner"
+            ]
+          }
         },
         {
           "component": "aem-content",
           "name": "secondaryCtaLink",
           "label": "Secondary CTA Link",
-          "valueType": "string"
+          "valueType": "string",
+          "condition": {
+            "===": [
+              {
+                "var": "variant"
+              },
+              "hero-banner"
+            ]
+          }
         }
       ]
     }
