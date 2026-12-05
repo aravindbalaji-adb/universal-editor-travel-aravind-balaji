@@ -25,10 +25,8 @@
 
 .hero.hero-banner .hero-banner-content {
   position: relative;
-  display: grid;
-  align-items: end;
-  min-height: inherit;
-  isolation: isolate;
+  display: flex;
+  align-items: center;
 }
 
 
@@ -38,11 +36,9 @@
 
 .hero.hero-banner .hero-banner-content-no-image {
   background:
-    linear-gradient(
-      135deg,
+    linear-gradient(135deg,
       var(--color-brand-900),
-      var(--color-brand-700)
-    );
+      var(--color-brand-700));
 }
 
 
@@ -82,12 +78,10 @@
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(
-      90deg,
+    linear-gradient(90deg,
       var(--hero-banner-overlay-start) 0%,
       var(--hero-banner-overlay-middle) 58%,
-      var(--hero-banner-overlay-end) 100%
-    );
+      var(--hero-banner-overlay-end) 100%);
   pointer-events: none;
 }
 
@@ -97,16 +91,15 @@
 ============================================ */
 
 .hero.hero-banner .hero-banner-body {
-  box-sizing: border-box;
-  width: min(
-    calc(100% - (2 * var(--container-padding))),
-    var(--hero-banner-layout-width)
-  );
-  margin-inline: auto;
-  padding-block: var(--space-16);
+  padding: var(--space-16);
+  width: 100%;
+  min-height: 18.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
 }
 
-.hero.hero-banner .hero-banner-body > * {
+.hero.hero-banner .hero-banner-body>* {
   max-width: var(--hero-banner-copy-width);
 }
 
@@ -117,11 +110,9 @@
 
 .hero.hero-banner .hero-banner-eyebrow {
   margin:
-    var(--space-0)
-    var(--space-0)
-    var(--space-3);
+    var(--space-0) var(--space-0) var(--space-3);
   color: var(--color-brand-200);
-  font-size: var(--body-font-size-m);
+  font-size: var(--body-font-size-l);
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-snug);
   letter-spacing: 0.1em;
@@ -152,9 +143,7 @@
 
 .hero.hero-banner .hero-banner-description {
   margin:
-    var(--space-5)
-    var(--space-0)
-    var(--space-0);
+    var(--space-5) var(--space-0) var(--space-0);
   max-width: var(--hero-banner-copy-width);
   color: var(--color-text-inverse);
   font-size: var(--body-font-size-l);
@@ -188,8 +177,7 @@
   justify-content: center;
   min-height: var(--button-height-lg);
   padding:
-    var(--button-padding-y-lg)
-    var(--button-padding-x-lg);
+    var(--button-padding-y-lg) var(--button-padding-x-lg);
   border: 0.125rem solid transparent;
   border-radius: var(--button-border-radius);
   font-size: var(--button-font-size-lg);
@@ -300,14 +288,15 @@
    <= 1279px
 ============================================ */
 
-@media (width <= 1279px) {
+@media (width <=1279px) {
   .hero.hero-banner {
     --hero-banner-min-height: 40rem;
     --hero-banner-copy-width: 38rem;
   }
 
   .hero.hero-banner .hero-banner-body {
-    padding-block: var(--space-16);
+    padding: var(--space-16);
+    min-height: 24rem;
   }
 }
 
@@ -316,15 +305,27 @@
    TABLET
    <= 1023px
 ============================================ */
-
-@media (width <= 1023px) {
+@media (max-width: 1023px) {
   .hero.hero-banner {
     --hero-banner-min-height: 36rem;
     --hero-banner-copy-width: 34rem;
   }
+ .hero.hero-banner .hero-banner-eyebrow {
+    font-size: var(--body-font-size-m);
+    line-height: var(--line-height-tight);
+  }
+
+  .hero.hero-banner .hero-banner-heading {
+    font-size: var(--heading-font-size-l);
+    line-height: var(--line-height-tight);
+  }   
+
+  .hero.hero-banner .hero-banner-description {
+    font-size: var(--body-font-size-m);
+  }
 
   .hero.hero-banner .hero-banner-body {
-    padding-block: var(--space-12);
+    padding: var(--space-12);
   }
 
   .hero.hero-banner .hero-banner-description {
@@ -334,6 +335,13 @@
   .hero.hero-banner .hero-banner-actions {
     margin-top: var(--space-6);
   }
+    .hero.hero-banner .hero-banner-cta:any-link {
+    width: 100%;
+    min-height: 0.75rem;
+    padding: var(--space-3, 0.75rem);
+    font-size: var(--space-3, 0.75rem);  
+    width: max-content;
+  }
 }
 
 
@@ -341,18 +349,29 @@
    MOBILE
    <= 767px
 ============================================ */
-
-@media (width <= 767px) {
+@media (max-width: 767px) {
   .hero.hero-banner {
     --hero-banner-min-height: 32rem;
     --hero-banner-copy-width: 100%;
   }
 
+  .hero.hero-banner .hero-banner-eyebrow {
+    font-size: var(--body-font-size-s);
+    line-height: var(--line-height-tight);
+  }
+
+  .hero.hero-banner .hero-banner-heading {
+    font-size: var(--heading-font-size-xl);
+    line-height: var(--line-height-tight);
+  }
+
+  .hero.hero-banner .hero-banner-description {
+    font-size: var(--body-font-size-m);
+  }
+
   .hero.hero-banner .hero-banner-body {
-    width: calc(100% - (2 * var(--container-padding)));
-    padding-block:
-      var(--space-10)
-      var(--space-12);
+    padding: var(--space-8, 2rem);
+    min-height: 28rem;
   }
 
   /*
@@ -361,12 +380,10 @@
    */
   .hero.hero-banner .hero-banner-overlay {
     background:
-      linear-gradient(
-        0deg,
+      linear-gradient(0deg,
         var(--hero-banner-overlay-start) 0%,
         var(--hero-banner-overlay-middle) 68%,
-        var(--hero-banner-overlay-end) 100%
-      );
+        var(--hero-banner-overlay-end) 100%);
   }
 
   .hero.hero-banner .hero-banner-heading {
@@ -389,6 +406,9 @@
 
   .hero.hero-banner .hero-banner-cta:any-link {
     width: 100%;
+    min-height: 0.75rem;
+    padding: var(--space-3, 0.75rem);
+    font-size: var(--space-3, 0.75rem);  
   }
 }
 

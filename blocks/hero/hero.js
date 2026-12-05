@@ -61,7 +61,7 @@ function createCta(label, href, variant) {
   const external = isExternalLink(normalizedHref);
   const cta = document.createElement('a');
 
-  cta.className = `hero-banner-cta hero-banner-cta-${variant}`;
+  cta.className = `button primary hero-banner-cta hero-banner-cta-${variant}`;
   cta.href = normalizedHref;
   cta.textContent = normalizedLabel;
   cta.dataset.linkType = external ? 'external' : 'internal';
