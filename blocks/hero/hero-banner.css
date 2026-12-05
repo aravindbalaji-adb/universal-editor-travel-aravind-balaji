@@ -15,7 +15,6 @@
   min-height: var(--hero-banner-min-height);
   margin: var(--space-0);
   overflow: hidden;
-  background-color: var(--color-neutral-900);
   color: var(--color-text-inverse);
 }
 
