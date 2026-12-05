@@ -178,7 +178,7 @@ function loadDelayed() {
 
 async function loadPage() {
   if (window.location.pathname === '/') {
-    window.location.replace('/destinations/');
+    window.location.replace('/destinations');
     return;
   }
   await loadEager(document);
