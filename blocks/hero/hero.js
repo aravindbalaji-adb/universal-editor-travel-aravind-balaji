@@ -250,6 +250,7 @@ function decorateHeroBanner(block) {
     block.replaceChildren(hero);
   } catch (error) {
     block.replaceChildren(createFallback());
+    // eslint-disable-next-line no-console
     console.error('Unable to decorate Hero Banner.', error);
   }
 }

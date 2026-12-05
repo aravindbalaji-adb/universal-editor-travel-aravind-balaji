@@ -55,6 +55,9 @@ project/
    Avoid deeply nested conditions.
    Use optional chaining where appropriate.
    Handle null and undefined values.
+   Use try/catch around async calls (fetch, dynamic imports) and JSON parsing; handle or log the error and provide a fallback.
+   Use ternary operators for simple conditional assignments only; avoid nested ternaries.
+   Use nullish coalescing (??) for default values instead of ||, so valid falsy values like 0 and '' are preserved.
    Avoid unnecessary DOM manipulation.
    Avoid console.log statements in production code.
    Do not introduce unnecessary dependencies.
@@ -146,6 +149,11 @@ width: 100%;
    Load only required block resources.
    Avoid unnecessary network requests.
    Follow Core Web Vitals best practices.
+   Target a Lighthouse score of 100 for Performance, Accessibility, Best Practices, and SEO on every page.
+   Keep LCP content (first section) in the eager phase; load everything else lazily or in delayed.js.
+   Set explicit width and height on images, use responsive images (srcset/picture) and modern formats (WebP/AVIF).
+   Avoid render-blocking CSS/JS, unused code, and third-party scripts before the LCP.
+   Verify with Lighthouse / PageSpeed Insights on the feature branch preview URL before opening a PR.
 8. Accessibility Standards
    Follow WCAG 2.1 AA guidelines.
    Provide meaningful image alt text.
