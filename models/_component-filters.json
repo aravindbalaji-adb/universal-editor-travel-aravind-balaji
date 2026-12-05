@@ -1,14 +1,35 @@
 [
   {
     "id": "main",
+    "components": ["section"]
+  },
+  {
+    "id": "section",
     "components": [
-      "section"
+      "text",
+      "image",
+      "button",
+      "title",
+      "hero",
+      "cards",
+      "columns",
+      "fragment"
     ]
   },
   {
-    "...": "./_section.json#/filters"
+    "id": "cards",
+    "components": ["card"]
   },
   {
-    "...": "../blocks/*/_*.json#/filters"
+    "id": "columns",
+    "components": ["column"]
+  },
+  {
+    "id": "column",
+    "components": ["text", "image", "button", "title"]
+  },
+  {
+    "id": "section",
+    "components": ["hero-banner"]
   }
 ]

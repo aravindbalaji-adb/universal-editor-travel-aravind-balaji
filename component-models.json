@@ -195,64 +195,50 @@
       {
         "component": "reference",
         "name": "image",
-        "label": "Background image",
-        "description": "Select a wide destination image. Recommended ratio: 16:9 or 3:2.",
+        "label": "Background Image",
         "valueType": "string",
-        "multi": false,
-        "required": true
+        "multi": false
       },
       {
-        "component": "text-input",
+        "component": "text",
         "name": "eyebrow",
         "label": "Eyebrow",
-        "description": "Enter a short editorial label or destination category.",
-        "valueType": "string",
-        "required": true
+        "valueType": "string"
       },
       {
-        "component": "text-input",
+        "component": "text",
         "name": "heading",
-        "label": "H1 heading",
-        "description": "Enter the primary page heading. Use only one Hero Banner with an H1 per page.",
-        "valueType": "string",
-        "required": true
+        "label": "H1 Heading",
+        "valueType": "string"
       },
       {
-        "component": "textarea",
+        "component": "richtext",
         "name": "description",
         "label": "Description",
-        "description": "Enter concise supporting copy for the destination.",
-        "valueType": "string",
-        "required": true
+        "valueType": "string"
       },
       {
-        "component": "text-input",
+        "component": "text",
         "name": "primaryCtaLabel",
-        "label": "Primary CTA label",
-        "description": "Enter the visible text for the primary CTA.",
-        "valueType": "string",
-        "required": true
+        "label": "Primary CTA Label",
+        "valueType": "string"
       },
       {
         "component": "aem-content",
         "name": "primaryCtaLink",
-        "label": "Primary CTA link",
-        "description": "Select the destination for the primary CTA.",
-        "valueType": "string",
-        "required": true
+        "label": "Primary CTA Link",
+        "valueType": "string"
       },
       {
-        "component": "text-input",
+        "component": "text",
         "name": "secondaryCtaLabel",
-        "label": "Secondary CTA label",
-        "description": "Optional secondary CTA text.",
+        "label": "Secondary CTA Label",
         "valueType": "string"
       },
       {
         "component": "aem-content",
         "name": "secondaryCtaLink",
-        "label": "Secondary CTA link",
-        "description": "Optional secondary CTA destination.",
+        "label": "Secondary CTA Link",
         "valueType": "string"
       }
     ]

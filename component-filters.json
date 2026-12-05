@@ -40,7 +40,9 @@
     ]
   },
   {
-    "id": "hero-banner",
-    "components": []
+    "id": "section",
+    "components": [
+      "hero-banner"
+    ]
   }
 ]
