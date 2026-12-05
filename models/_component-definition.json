@@ -33,7 +33,7 @@
       "components": [
         {
           "...": "../blocks/*/_*.json#/definitions"
-        }
+        }   
       ]
     }
   ]
