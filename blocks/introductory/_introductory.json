@@ -53,11 +53,15 @@
           "label": "Button Label"
         },
         {
-          "component": "multiselect",
+          "component": "select",
           "name": "classes",
           "label": "Image Position",
-          "description": "Image shows on the left unless Right is selected",
+          "value": "image-left",
           "options": [
+            {
+              "name": "Left",
+              "value": "image-left"
+            },
             {
               "name": "Right",
               "value": "image-right"

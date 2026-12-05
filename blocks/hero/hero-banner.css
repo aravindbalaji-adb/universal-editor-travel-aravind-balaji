@@ -4,7 +4,6 @@
 ============================================ */
 
 .hero.hero-banner {
-  --hero-banner-min-height: 44rem;
   --hero-banner-layout-width: 75rem;
   --hero-banner-copy-width: 42rem;
   --hero-banner-overlay-start: rgb(2 44 34 / 94%);
@@ -12,7 +11,6 @@
   --hero-banner-overlay-end: rgb(21 37 44 / 20%);
 
   position: relative;
-  min-height: var(--hero-banner-min-height);
   margin: var(--space-0);
   overflow: hidden;
   color: var(--color-text-inverse);
@@ -288,10 +286,7 @@
 ============================================ */
 
 @media (width <=1279px) {
-  .hero.hero-banner {
-    --hero-banner-min-height: 40rem;
-    --hero-banner-copy-width: 38rem;
-  }
+  
 
   .hero.hero-banner .hero-banner-body {
     padding: var(--space-16);
@@ -349,11 +344,6 @@
    <= 767px
 ============================================ */
 @media (max-width: 767px) {
-  .hero.hero-banner {
-    --hero-banner-min-height: 32rem;
-    --hero-banner-copy-width: 100%;
-  }
-
   .hero.hero-banner .hero-banner-eyebrow {
     font-size: var(--body-font-size-s);
     line-height: var(--line-height-tight);
