@@ -13,7 +13,8 @@
       "hero",
       "cards",
       "columns",
-      "fragment"
+      "fragment",
+      "hero-banner"
     ]
   },
   {
@@ -27,9 +28,5 @@
   {
     "id": "column",
     "components": ["text", "image", "button", "title"]
-  },
-  {
-    "id": "section",
-    "components": ["hero-banner"]
   }
 ]
