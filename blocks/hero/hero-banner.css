@@ -3,7 +3,7 @@
    Default: Desktop 1280px+
 ============================================ */
 
-.hero-banner {
+.hero.hero-banner {
   --hero-banner-min-height: 44rem;
   --hero-banner-layout-width: 75rem;
   --hero-banner-copy-width: 42rem;
@@ -24,7 +24,7 @@
    HERO CONTENT
 ============================================ */
 
-.hero-banner .hero-banner-content {
+.hero.hero-banner .hero-banner-content {
   position: relative;
   display: grid;
   align-items: end;
@@ -37,7 +37,7 @@
    FALLBACK WHEN IMAGE IS MISSING
 ============================================ */
 
-.hero-banner .hero-banner-content-no-image {
+.hero.hero-banner .hero-banner-content-no-image {
   background:
     linear-gradient(
       135deg,
@@ -51,7 +51,7 @@
    BACKGROUND IMAGE
 ============================================ */
 
-.hero-banner .hero-banner-media {
+.hero.hero-banner .hero-banner-media {
   position: absolute;
   inset: 0;
   z-index: -2;
@@ -59,13 +59,13 @@
   background-color: var(--color-neutral-900);
 }
 
-.hero-banner .hero-banner-media picture {
+.hero.hero-banner .hero-banner-media picture {
   display: block;
   width: 100%;
   height: 100%;
 }
 
-.hero-banner .hero-banner-media img {
+.hero.hero-banner .hero-banner-media img {
   display: block;
   width: 100%;
   height: 100%;
@@ -78,7 +78,7 @@
    CONTROLLED IMAGE OVERLAY
 ============================================ */
 
-.hero-banner .hero-banner-overlay {
+.hero.hero-banner .hero-banner-overlay {
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -97,7 +97,7 @@
    CONTENT CONTAINER
 ============================================ */
 
-.hero-banner .hero-banner-body {
+.hero.hero-banner .hero-banner-body {
   box-sizing: border-box;
   width: min(
     calc(100% - (2 * var(--container-padding))),
@@ -107,7 +107,7 @@
   padding-block: var(--space-16);
 }
 
-.hero-banner .hero-banner-body > * {
+.hero.hero-banner .hero-banner-body > * {
   max-width: var(--hero-banner-copy-width);
 }
 
@@ -116,7 +116,7 @@
    EYEBROW
 ============================================ */
 
-.hero-banner .hero-banner-eyebrow {
+.hero.hero-banner .hero-banner-eyebrow {
   margin:
     var(--space-0)
     var(--space-0)
@@ -134,7 +134,7 @@
    H1
 ============================================ */
 
-.hero-banner .hero-banner-heading {
+.hero.hero-banner .hero-banner-heading {
   margin: var(--space-0);
   max-width: var(--hero-banner-copy-width);
   color: var(--color-text-inverse);
@@ -151,7 +151,7 @@
    SUPPORTING COPY
 ============================================ */
 
-.hero-banner .hero-banner-description {
+.hero.hero-banner .hero-banner-description {
   margin:
     var(--space-5)
     var(--space-0)
@@ -169,7 +169,7 @@
    CTA CONTAINER
 ============================================ */
 
-.hero-banner .hero-banner-actions {
+.hero.hero-banner .hero-banner-actions {
   display: flex;
   flex-flow: row wrap;
   align-items: center;
@@ -182,7 +182,7 @@
    CTA BASE
 ============================================ */
 
-.hero-banner .hero-banner-cta:any-link {
+.hero.hero-banner .hero-banner-cta:any-link {
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
@@ -212,7 +212,7 @@
    PRIMARY CTA
 ============================================ */
 
-.hero-banner .hero-banner-cta-primary:any-link {
+.hero.hero-banner .hero-banner-cta-primary:any-link {
   border-color: var(--color-action);
   background-color: var(--color-action);
   color: var(--color-action-text);
@@ -221,7 +221,7 @@
 
 /* Primary CTA - Hover */
 
-.hero-banner .hero-banner-cta-primary:hover {
+.hero.hero-banner .hero-banner-cta-primary:hover {
   border-color: var(--color-action-hover);
   background-color: var(--color-action-hover);
   color: var(--color-action-text);
@@ -232,7 +232,7 @@
 
 /* Primary CTA - Active */
 
-.hero-banner .hero-banner-cta-primary:active {
+.hero.hero-banner .hero-banner-cta-primary:active {
   border-color: var(--color-action-active);
   background-color: var(--color-action-active);
   color: var(--color-action-text);
@@ -244,7 +244,7 @@
    SECONDARY CTA
 ============================================ */
 
-.hero-banner .hero-banner-cta-secondary:any-link {
+.hero.hero-banner .hero-banner-cta-secondary:any-link {
   border-color: var(--color-neutral-0);
   background-color: rgb(255 255 255 / 12%);
   color: var(--color-text-inverse);
@@ -253,7 +253,7 @@
 
 /* Secondary CTA - Hover */
 
-.hero-banner .hero-banner-cta-secondary:hover {
+.hero.hero-banner .hero-banner-cta-secondary:hover {
   border-color: var(--color-neutral-0);
   background-color: var(--color-neutral-0);
   color: var(--color-neutral-900);
@@ -264,7 +264,7 @@
 
 /* Secondary CTA - Active */
 
-.hero-banner .hero-banner-cta-secondary:active {
+.hero.hero-banner .hero-banner-cta-secondary:active {
   border-color: var(--color-neutral-100);
   background-color: var(--color-neutral-100);
   color: var(--color-neutral-900);
@@ -276,7 +276,7 @@
    KEYBOARD FOCUS
 ============================================ */
 
-.hero-banner .hero-banner-cta:focus-visible {
+.hero.hero-banner .hero-banner-cta:focus-visible {
   outline: 0.1875rem solid var(--color-focus);
   outline-offset: 0.1875rem;
   box-shadow: var(--shadow-focus);
@@ -287,7 +287,7 @@
    FALLBACK MESSAGE
 ============================================ */
 
-.hero-banner .hero-banner-fallback {
+.hero.hero-banner .hero-banner-fallback {
   margin: var(--space-0);
   color: var(--color-text-inverse);
   font-size: var(--body-font-size-l);
@@ -302,12 +302,12 @@
 ============================================ */
 
 @media (width <= 1279px) {
-  .hero-banner {
+  .hero.hero-banner {
     --hero-banner-min-height: 40rem;
     --hero-banner-copy-width: 38rem;
   }
 
-  .hero-banner .hero-banner-body {
+  .hero.hero-banner .hero-banner-body {
     padding-block: var(--space-16);
   }
 }
@@ -319,20 +319,20 @@
 ============================================ */
 
 @media (width <= 1023px) {
-  .hero-banner {
+  .hero.hero-banner {
     --hero-banner-min-height: 36rem;
     --hero-banner-copy-width: 34rem;
   }
 
-  .hero-banner .hero-banner-body {
+  .hero.hero-banner .hero-banner-body {
     padding-block: var(--space-12);
   }
 
-  .hero-banner .hero-banner-description {
+  .hero.hero-banner .hero-banner-description {
     margin-top: var(--space-4);
   }
 
-  .hero-banner .hero-banner-actions {
+  .hero.hero-banner .hero-banner-actions {
     margin-top: var(--space-6);
   }
 }
@@ -344,12 +344,12 @@
 ============================================ */
 
 @media (width <= 767px) {
-  .hero-banner {
+  .hero.hero-banner {
     --hero-banner-min-height: 32rem;
     --hero-banner-copy-width: 100%;
   }
 
-  .hero-banner .hero-banner-body {
+  .hero.hero-banner .hero-banner-body {
     width: calc(100% - (2 * var(--container-padding)));
     padding-block:
       var(--space-10)
@@ -360,7 +360,7 @@
    * Bottom-to-top overlay provides stronger
    * contrast behind mobile copy.
    */
-  .hero-banner .hero-banner-overlay {
+  .hero.hero-banner .hero-banner-overlay {
     background:
       linear-gradient(
         0deg,
@@ -370,16 +370,16 @@
       );
   }
 
-  .hero-banner .hero-banner-heading {
+  .hero.hero-banner .hero-banner-heading {
     max-width: 100%;
   }
 
-  .hero-banner .hero-banner-description {
+  .hero.hero-banner .hero-banner-description {
     max-width: 100%;
     margin-top: var(--space-4);
   }
 
-  .hero-banner .hero-banner-actions {
+  .hero.hero-banner .hero-banner-actions {
     flex-direction: column;
     align-items: stretch;
     width: 100%;
@@ -388,7 +388,7 @@
     margin-top: var(--space-6);
   }
 
-  .hero-banner .hero-banner-cta:any-link {
+  .hero.hero-banner .hero-banner-cta:any-link {
     width: 100%;
   }
 }
@@ -399,11 +399,11 @@
 ============================================ */
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-banner .hero-banner-cta:any-link {
+  .hero.hero-banner .hero-banner-cta:any-link {
     transition: none;
   }
 
-  .hero-banner .hero-banner-cta:hover {
+  .hero.hero-banner .hero-banner-cta:hover {
     transform: none;
   }
 }
@@ -414,11 +414,11 @@
 ============================================ */
 
 @media (forced-colors: active) {
-  .hero-banner .hero-banner-cta:any-link {
+  .hero.hero-banner .hero-banner-cta:any-link {
     border-color: ButtonText;
   }
 
-  .hero-banner .hero-banner-cta:focus-visible {
+  .hero.hero-banner .hero-banner-cta:focus-visible {
     outline-color: Highlight;
     box-shadow: none;
   }
