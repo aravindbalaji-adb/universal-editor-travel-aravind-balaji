@@ -14,6 +14,8 @@
   margin: var(--space-0);
   overflow: hidden;
   color: var(--color-text-inverse);
+  padding: 2.5rem 2rem;
+
 }
 
 
@@ -109,11 +111,14 @@
 .hero.hero-banner .hero-banner-eyebrow {
   margin:
     var(--space-0) var(--space-0) var(--space-3);
-  color: var(--color-brand-200);
   font-size: var(--body-font-size-l);
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-snug);
   letter-spacing: 0.1em;
+  filter: brightness(0.8);
+  background: var(--color-brand-primary, #FF6D2C);
+  padding: 0.25rem;
+  width: max-content;
 }
 
 
@@ -176,7 +181,6 @@
   padding:
     var(--button-padding-y-lg) var(--button-padding-x-lg);
   border: 0.125rem solid transparent;
-  border-radius: var(--button-border-radius);
   font-size: var(--button-font-size-lg);
   font-weight: var(--button-font-weight);
   line-height: var(--line-height-tight);
@@ -189,70 +193,12 @@
     box-shadow 160ms ease,
     color 160ms ease,
     transform 160ms ease;
+  background-color: rgb(248, 249, 250);
+  color: #000;
 }
 
-
-/* ============================================
-   PRIMARY CTA
-============================================ */
-
-.hero.hero-banner .hero-banner-cta-primary:any-link {
-  border-color: var(--color-action);
-  background-color: var(--color-action);
-  color: var(--color-action-text);
-}
-
-
-/* Primary CTA - Hover */
-
-.hero.hero-banner .hero-banner-cta-primary:hover {
-  border-color: var(--color-action-hover);
-  background-color: var(--color-action-hover);
-  color: var(--color-action-text);
-  text-decoration: none;
-  transform: translateY(-0.125rem);
-}
-
-
-/* Primary CTA - Active */
-
-.hero.hero-banner .hero-banner-cta-primary:active {
-  border-color: var(--color-action-active);
-  background-color: var(--color-action-active);
-  color: var(--color-action-text);
-  transform: translateY(0);
-}
-
-
-/* ============================================
-   SECONDARY CTA
-============================================ */
-
-.hero.hero-banner .hero-banner-cta-secondary:any-link {
-  border-color: var(--color-neutral-0);
-  background-color: rgb(255 255 255 / 12%);
-  color: var(--color-text-inverse);
-}
-
-
-/* Secondary CTA - Hover */
-
-.hero.hero-banner .hero-banner-cta-secondary:hover {
-  border-color: var(--color-neutral-0);
-  background-color: var(--color-neutral-0);
-  color: var(--color-neutral-900);
-  text-decoration: none;
-  transform: translateY(-0.125rem);
-}
-
-
-/* Secondary CTA - Active */
-
-.hero.hero-banner .hero-banner-cta-secondary:active {
-  border-color: var(--color-neutral-100);
-  background-color: var(--color-neutral-100);
-  color: var(--color-neutral-900);
-  transform: translateY(0);
+.hero.hero-banner .hero-banner-cta:any-link:hover {
+  background-color: rgb(226, 230, 234);
 }
 
 
@@ -286,7 +232,7 @@
 ============================================ */
 
 @media (width <=1279px) {
-  
+
 
   .hero.hero-banner .hero-banner-body {
     padding: var(--space-16);
@@ -301,10 +247,15 @@
 ============================================ */
 @media (max-width: 1023px) {
   .hero.hero-banner {
+    padding: 2rem 1.5rem;
+  }
+
+  .hero.hero-banner {
     --hero-banner-min-height: 36rem;
     --hero-banner-copy-width: 34rem;
   }
- .hero.hero-banner .hero-banner-eyebrow {
+
+  .hero.hero-banner .hero-banner-eyebrow {
     font-size: var(--body-font-size-m);
     line-height: var(--line-height-tight);
   }
@@ -312,7 +263,7 @@
   .hero.hero-banner .hero-banner-heading {
     font-size: var(--heading-font-size-l);
     line-height: var(--line-height-tight);
-  }   
+  }
 
   .hero.hero-banner .hero-banner-description {
     font-size: var(--body-font-size-m);
@@ -329,11 +280,12 @@
   .hero.hero-banner .hero-banner-actions {
     margin-top: var(--space-6);
   }
-    .hero.hero-banner .hero-banner-cta:any-link {
+
+  .hero.hero-banner .hero-banner-cta:any-link {
     width: 100%;
     min-height: 0.75rem;
     padding: var(--space-3, 0.75rem);
-    font-size: var(--space-3, 0.75rem);  
+    font-size: var(--space-3, 0.75rem);
     width: max-content;
   }
 }
@@ -344,6 +296,10 @@
    <= 767px
 ============================================ */
 @media (max-width: 767px) {
+  .hero.hero-banner {
+    padding: 1.5rem 1rem;
+  }
+
   .hero.hero-banner .hero-banner-eyebrow {
     font-size: var(--body-font-size-s);
     line-height: var(--line-height-tight);
@@ -397,7 +353,7 @@
     width: 100%;
     min-height: 0.75rem;
     padding: var(--space-3, 0.75rem);
-    font-size: var(--space-3, 0.75rem);  
+    font-size: var(--space-3, 0.75rem);
   }
 }
 

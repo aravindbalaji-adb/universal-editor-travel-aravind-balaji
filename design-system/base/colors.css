@@ -9,6 +9,10 @@
   --color-brand-700: #065f46;
   --color-brand-800: #064e3b;
   --color-brand-900: #022c22;
+  --color-brand-primary: #FF6D2C;
+  --color-brand-hover: #f36f20;
+  --color-brand-active: #f95c11;
+  --color-brand-deep: #f7580c;
 
   --color-primary: var(--color-brand-500);
   --color-primary-hover: var(--color-brand-600);
@@ -129,4 +133,6 @@
   --color-disabled-border: var(--color-neutral-200);
 
   --color-overlay: rgb(0 0 0 / 55%);
+
+
 }
