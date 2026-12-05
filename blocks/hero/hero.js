@@ -1,15 +1,14 @@
 const FIELD_INDEX = {
   variant: 0,
-  image: 1,
-  imageAlt: 2,
-  text: 3,
-  eyebrow: 4,
-  heading: 5,
-  description: 6,
-  primaryCtaLabel: 7,
-  primaryCtaLink: 8,
-  secondaryCtaLabel: 9,
-  secondaryCtaLink: 10,
+  image: 1, // imageAlt is merged into the image cell by Universal Editor
+  text: 2,
+  eyebrow: 3,
+  heading: 4,
+  description: 5,
+  primaryCtaLabel: 6,
+  primaryCtaLink: 7,
+  secondaryCtaLabel: 8,
+  secondaryCtaLink: 9,
 };
 
 function getRow(rows, fieldName) {
@@ -17,6 +16,10 @@ function getRow(rows, fieldName) {
 }
 
 function getText(row) {
+  const paragraphs = row?.querySelectorAll('p');
+  if (paragraphs?.length > 1) {
+    return [...paragraphs].map((p) => p.textContent.trim()).filter(Boolean).join(' ');
+  }
   return row?.textContent?.trim() ?? '';
 }
 
@@ -157,12 +160,8 @@ function createFallback() {
 
 function decorateDefaultHero(block, rows, hasVariantRow) {
   if (hasVariantRow) rows[0].remove();
-  rows.slice(4).forEach((row) => row.remove());
-
-  const image = block.querySelector('img');
-  const imageAlt = getText(block.children[1]);
-
-  if (image && imageAlt) image.alt = imageAlt;
+  // Drop leftover banner-only rows so they never render in the default style.
+  rows.slice(FIELD_INDEX.eyebrow).forEach((row) => row.remove());
 }
 
 function decorateHeroBanner(block) {
