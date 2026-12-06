@@ -161,7 +161,7 @@
     ]
   },
   {
-    "id": "feature",
+    "id": "cards",
     "fields": [
       {
         "component": "select",
@@ -170,43 +170,70 @@
         "value": "default",
         "options": [
           {
-            "name": "Default (single card)",
+            "name": "Default",
             "value": "default"
           },
           {
-            "name": "Feature Cards (grid with header)",
-            "value": "feature-cards"
+            "name": "Feature",
+            "value": "feature"
           }
         ]
-      }
-    ]
-  },
-  {
-    "id": "feature-header",
-    "fields": [
+      },
       {
         "component": "text",
         "valueType": "string",
         "name": "heading",
-        "label": "Region Heading"
+        "label": "Region Heading",
+        "condition": {
+          "===": [
+            {
+              "var": "variant"
+            },
+            "feature"
+          ]
+        }
       },
       {
         "component": "text",
         "valueType": "string",
         "name": "subheading",
-        "label": "Region Subheading"
+        "label": "Region Subheading",
+        "condition": {
+          "===": [
+            {
+              "var": "variant"
+            },
+            "feature"
+          ]
+        }
       },
       {
         "component": "aem-content",
         "valueType": "string",
-        "name": "link",
-        "label": "View All Link"
+        "name": "viewAll",
+        "label": "View All Link",
+        "condition": {
+          "===": [
+            {
+              "var": "variant"
+            },
+            "feature"
+          ]
+        }
       },
       {
         "component": "text",
         "valueType": "string",
-        "name": "linkText",
-        "label": "View All Label"
+        "name": "viewAllText",
+        "label": "View All Label",
+        "condition": {
+          "===": [
+            {
+              "var": "variant"
+            },
+            "feature"
+          ]
+        }
       }
     ]
   },

@@ -9,7 +9,23 @@
             "resourceType": "core/franklin/components/block/v1/block",
             "template": {
               "name": "Cards",
+              "model": "cards",
               "filter": "cards"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Feature Card",
+      "id": "feature-card",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Feature Card",
+              "model": "feature-card"
             }
           }
         }
@@ -32,6 +48,97 @@
     }
   ],
   "models": [
+    {
+      "id": "cards",
+      "fields": [
+        {
+          "component": "select",
+          "name": "variant",
+          "label": "Style",
+          "value": "default",
+          "options": [
+            {
+              "name": "Default",
+              "value": "default"
+            },
+            {
+              "name": "Feature",
+              "value": "feature"
+            }
+          ]
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "heading",
+          "label": "Region Heading",
+          "condition": { "===": [{ "var": "variant" }, "feature"] }
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "subheading",
+          "label": "Region Subheading",
+          "condition": { "===": [{ "var": "variant" }, "feature"] }
+        },
+        {
+          "component": "aem-content",
+          "valueType": "string",
+          "name": "viewAll",
+          "label": "View All Link",
+          "condition": { "===": [{ "var": "variant" }, "feature"] }
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "viewAllText",
+          "label": "View All Label",
+          "condition": { "===": [{ "var": "variant" }, "feature"] }
+        }
+      ]
+    },
+    {
+      "id": "feature-card",
+      "fields": [
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "image",
+          "label": "Image",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "imageAlt",
+          "label": "Image Alt Text"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "eyebrow",
+          "label": "Eyebrow (country or region)"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "title",
+          "label": "Feature Title"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "description",
+          "label": "Short Description"
+        },
+        {
+          "component": "aem-content",
+          "valueType": "string",
+          "name": "link",
+          "label": "Feature Link"
+        }
+      ]
+    },
     {
       "id": "card",
       "fields": [
@@ -56,7 +163,8 @@
     {
       "id": "cards",
       "components": [
-        "card"
+        "card",
+        "feature-card"
       ]
     }
   ]

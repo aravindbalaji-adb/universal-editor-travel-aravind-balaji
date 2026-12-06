@@ -64,8 +64,7 @@ function createTitle(titleCell, linkCell) {
   return title;
 }
 
-function createCard(row, tagName = 'li') {
-  const cells = [...row.children];
+function buildCard(cells, tagName) {
   const titleCell = getCell(cells, 'title');
 
   const media = createMedia(getCell(cells, 'image'), getText(titleCell));
@@ -73,21 +72,21 @@ function createCard(row, tagName = 'li') {
   const title = createTitle(titleCell, getCell(cells, 'link'));
   const description = createText('p', 'feature-description', getCell(cells, 'description'));
 
-  const parts = [media, eyebrow, title, description].filter(Boolean);
+  const card = document.createElement(tagName);
+  card.className = 'feature-card';
+  if (title?.querySelector('a')) card.classList.add('feature-linked');
+  card.append(...[media, eyebrow, title, description].filter(Boolean));
+  return card;
+}
 
-  // Keep empty rows so a newly added card stays selectable in Universal Editor.
-  const li = document.createElement(tagName);
-  li.className = 'feature-card';
+// Keeps empty items so a newly added card stays selectable in Universal Editor.
+function createCard(row) {
+  const li = buildCard([...row.children], 'li');
   moveInstrumentation(row, li);
-  if (title?.querySelector('a')) li.classList.add('feature-linked');
-  li.append(...parts);
   return li;
 }
 
-function createHeader(row) {
-  // Feature Header item cells: heading, subheading, view-all link (label merged in).
-  const [headingRow, subheadingRow, linkRow] = [...row.children];
-
+function createHeader(headingRow, subheadingRow, linkRow) {
   const heading = createText('h2', 'feature-heading', headingRow);
   const subheading = createText('p', 'feature-subheading', subheadingRow);
 
@@ -104,42 +103,27 @@ function createHeader(row) {
   }
 
   const parts = [heading, subheading, link].filter(Boolean);
+  if (!parts.length) return null;
+
   const header = document.createElement('header');
   header.className = 'feature-header';
-  moveInstrumentation(row, header);
   header.append(...parts);
   return header;
 }
 
 /**
- * Decorates the Feature block.
- * @param {Element} block The block element
+ * Renders the Feature variant of the Cards block: region header plus a grid of cards.
+ * @param {Element} block The cards block element
+ * @param {Element[]} fieldRows Single-cell block field rows (heading, subheading, view all)
+ * @param {Element[]} cardRows Feature Card item rows
  */
-export default function decorate(block) {
-  // Row types by cell count: 1 = Style (variant) field, 3 = Feature Header, 5 = Feature Card.
-  const rows = [...block.children];
-  const variantRow = rows.find((row) => row.children.length === 1);
-  const variant = variantRow?.textContent.trim();
-  if (variant === 'feature-cards') block.classList.add('feature-cards');
-  else if (variant === 'default') block.classList.remove('feature-cards');
-  const isGrid = block.classList.contains('feature-cards');
+export default function decorateFeature(block, fieldRows, cardRows) {
+  const [headingRow, subheadingRow, linkRow] = fieldRows;
+  const content = [createHeader(headingRow, subheadingRow, linkRow)];
 
-  const headerRow = rows.find((row) => row.children.length === 3);
-  const cardRows = rows.filter((row) => row.children.length > 3);
-
-  // Default variant shows a single card; the Feature Cards variant shows header + grid.
-  if (!isGrid) {
-    const [first] = cardRows;
-    block.replaceChildren(...(first ? [createCard(first, 'article')] : []));
-    return;
-  }
-
-  const header = headerRow ? createHeader(headerRow) : null;
-  const cards = cardRows.map((row) => createCard(row));
-  const content = [header];
-  if (cards.length) {
+  if (cardRows.length) {
     const list = document.createElement('ul');
-    list.append(...cards);
+    list.append(...cardRows.map(createCard));
     content.push(list);
   }
   block.replaceChildren(...content.filter(Boolean));

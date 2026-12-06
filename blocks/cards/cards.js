@@ -1,10 +1,27 @@
-import { createOptimizedPicture } from '../../scripts/aem.js';
+import { createOptimizedPicture, loadCSS } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
 
-export default function decorate(block) {
+export default async function decorate(block) {
+  // Block fields (Style, region header) are single-cell rows; cards are multi-cell rows.
+  const rows = [...block.children];
+  const fieldRows = rows.filter((row) => row.children.length === 1);
+  const itemRows = rows.filter((row) => row.children.length > 1);
+  const [variantRow, ...headerRows] = fieldRows;
+  const variant = variantRow?.textContent.trim();
+  if (variant === 'feature') block.classList.add('feature');
+
+  if (block.classList.contains('feature')) {
+    const [{ default: decorateFeature }] = await Promise.all([
+      import('./feature-cards.js'),
+      loadCSS(`${window.hlx.codeBasePath}/blocks/cards/feature-cards.css`),
+    ]);
+    decorateFeature(block, headerRows, itemRows);
+    return;
+  }
+
   /* change to ul, li */
   const ul = document.createElement('ul');
-  [...block.children].forEach((row) => {
+  itemRows.forEach((row) => {
     const li = document.createElement('li');
     moveInstrumentation(row, li);
     while (row.firstElementChild) li.append(row.firstElementChild);
