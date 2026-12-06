@@ -83,19 +83,54 @@ function createCard(row) {
   return li;
 }
 
+function createHeader(rows) {
+  const [headingRow, subheadingRow, linkRow] = rows;
+
+  const heading = createText('h2', 'destination-cards-heading', headingRow);
+  const subheading = createText('p', 'destination-cards-subheading', subheadingRow);
+
+  const anchor = linkRow?.querySelector('a[href]');
+  const href = anchor?.getAttribute('href')?.trim();
+  const label = anchor?.textContent?.trim();
+  let link = null;
+  if (href && label) {
+    link = document.createElement('a');
+    link.className = 'destination-cards-view-all';
+    link.href = href;
+    link.textContent = label;
+    moveFieldInstrumentation(linkRow, link);
+  }
+
+  const parts = [heading, subheading, link].filter(Boolean);
+  if (!parts.length) return null;
+
+  const header = document.createElement('header');
+  header.className = 'destination-cards-header';
+  header.append(...parts);
+  return header;
+}
+
 /**
  * Decorates the Destination Cards block.
  * @param {Element} block The block element
  */
 export default function decorate(block) {
-  const cards = [...block.children].map(createCard);
+  // Region fields are single-cell rows that come before the card rows.
+  const rows = [...block.children];
+  const headerRows = rows.filter((row) => row.children.length === 1);
+  const header = createHeader(headerRows);
+  const cards = rows.filter((row) => row.children.length > 1).map(createCard);
 
-  if (!cards.length) {
+  if (!header && !cards.length) {
     block.replaceChildren();
     return;
   }
 
-  const list = document.createElement('ul');
-  list.append(...cards);
-  block.replaceChildren(list);
+  const content = [header];
+  if (cards.length) {
+    const list = document.createElement('ul');
+    list.append(...cards);
+    content.push(list);
+  }
+  block.replaceChildren(...content.filter(Boolean));
 }

@@ -161,6 +161,35 @@
     ]
   },
   {
+    "id": "destination-cards",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "heading",
+        "label": "Region Heading"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "subheading",
+        "label": "Region Subheading"
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "link",
+        "label": "View All Link"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "linkText",
+        "label": "View All Label"
+      }
+    ]
+  },
+  {
     "id": "destination-card",
     "fields": [
       {
@@ -199,12 +228,6 @@
         "valueType": "string",
         "name": "link",
         "label": "Destination Link"
-      },
-      {
-        "component": "text",
-        "valueType": "string",
-        "name": "linkText",
-        "label": "Link Label"
       }
     ]
   },
