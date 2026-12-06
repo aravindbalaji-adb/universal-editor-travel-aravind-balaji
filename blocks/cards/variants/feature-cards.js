@@ -91,8 +91,9 @@ function createHeader(row) {
   const [headingCell, subheadingCell, linkCell, labelCell] = row.children;
   const heading = createText('h2', 'feature-heading', headingCell);
   const subheading = createText('p', 'feature-subheading', subheadingCell);
+
   const href = getHref(linkCell);
-  const label = getText(labelCell)  
+  const label = getText(labelCell) 
   let link = null;
   if (href && label) {
     link = document.createElement('a');
