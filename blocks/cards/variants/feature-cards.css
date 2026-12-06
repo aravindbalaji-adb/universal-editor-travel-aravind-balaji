@@ -1,3 +1,9 @@
+main>.section:has(.cards-wrapper)>.cards-wrapper {
+  max-width: unset;
+  margin: unset;
+  padding: 0 3rem 4rem
+}
+
 .feature {
   --feature-gap: var(--space-6);
   --feature-padding: var(--space-4);
@@ -55,7 +61,7 @@
   text-decoration: underline;
 }
 
-.feature > ul {
+.feature>ul {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--space-6);
@@ -87,16 +93,15 @@
   outline-offset: 0.125rem;
 }
 
-.feature .feature-card > picture {
+.feature .feature-card>picture {
   align-self: stretch;
   margin-bottom: var(--feature-padding);
   line-height: 0;
 }
 
-.feature .feature-card > picture img {
+.feature .feature-card>picture img {
   width: 100%;
   height: auto;
-  aspect-ratio: 8 / 3;
   object-fit: cover;
 }
 
@@ -147,14 +152,22 @@
   line-height: var(--line-height-tight);
 }
 
-@media (width <= 1023px) {
-  .feature > ul {
+@media (width <=1023px) {
+  main>.section:has(.cards-wrapper)>.cards-wrapper {
+    padding: 0 2.5rem 4rem
+  }
+
+  .feature>ul {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (width <= 767px) {
-  .feature > ul {
+@media (width <=767px) {
+  main>.section:has(.cards-wrapper)>.cards-wrapper {
+    padding: 0 2rem 4rem
+  }
+
+  .feature>ul {
     grid-template-columns: 1fr;
   }
 
