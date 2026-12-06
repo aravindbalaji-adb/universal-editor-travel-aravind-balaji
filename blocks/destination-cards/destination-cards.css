@@ -8,6 +8,10 @@
   --destination-cards-accent-text: #fff;
 }
 
+.destination-cards:empty {
+  min-height: 4rem;
+}
+
 .destination-cards > ul {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -23,6 +27,7 @@
   flex-direction: column;
   align-items: flex-start;
   overflow: hidden;
+  min-height: 4rem;
   padding-bottom: var(--destination-cards-padding);
   border: 0.0625rem solid var(--destination-cards-border);
   border-radius: var(--destination-cards-radius);

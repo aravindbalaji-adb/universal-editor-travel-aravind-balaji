@@ -74,8 +74,8 @@ function createCard(row) {
   const description = createText('p', 'destination-cards-description', getCell(cells, 'description'));
 
   const parts = [media, eyebrow, title, description].filter(Boolean);
-  if (!parts.length) return null;
 
+  // Keep empty rows so a newly added card stays selectable in Universal Editor.
   const li = document.createElement('li');
   moveInstrumentation(row, li);
   if (title?.querySelector('a')) li.classList.add('destination-cards-linked');
@@ -88,7 +88,7 @@ function createCard(row) {
  * @param {Element} block The block element
  */
 export default function decorate(block) {
-  const cards = [...block.children].map(createCard).filter(Boolean);
+  const cards = [...block.children].map(createCard);
 
   if (!cards.length) {
     block.replaceChildren();
