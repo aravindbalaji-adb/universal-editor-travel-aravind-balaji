@@ -1,4 +1,4 @@
-import { moveInstrumentation } from '../../scripts/scripts.js';
+import { moveFieldInstrumentation } from '../../scripts/scripts.js';
 
 const FIELD_INDEX = {
   variant: 0,
@@ -30,16 +30,6 @@ function getLink(row) {
   const anchorHref = anchor?.getAttribute('href')?.trim() ?? '';
 
   return anchorHref || getText(row);
-}
-
-// Keeps the Universal Editor field binding so the field stays in the content tree.
-function moveFieldInstrumentation(row, target) {
-  if (!row || !target) return;
-
-  const selector = '[data-aue-prop], [data-richtext-prop]';
-  const source = row.matches(selector) ? row : row.querySelector(selector);
-
-  if (source) moveInstrumentation(source, target);
 }
 
 function createTextElement(tagName, className, value, row) {

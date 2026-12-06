@@ -1,4 +1,4 @@
-import { moveInstrumentation } from '../../scripts/scripts.js';
+import { moveFieldInstrumentation } from '../../scripts/scripts.js';
 
 const FIELD_INDEX = {
   image: 0, // imageAlt is merged into the image cell by Universal Editor
@@ -8,16 +8,6 @@ const FIELD_INDEX = {
 
 function getRow(rows, fieldName) {
   return rows[FIELD_INDEX[fieldName]] ?? null;
-}
-
-// Keeps the Universal Editor field binding so the field stays in the content tree.
-function moveFieldInstrumentation(row, target) {
-  if (!row || !target) return;
-
-  const selector = '[data-aue-prop], [data-richtext-prop]';
-  const source = row.matches(selector) ? row : row.querySelector(selector);
-
-  if (source) moveInstrumentation(source, target);
 }
 
 function createImage(row) {

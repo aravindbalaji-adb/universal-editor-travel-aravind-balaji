@@ -263,9 +263,7 @@ Existing functionality is preserved.
 Changes are tested in preview.
 Modified files are clearly documented.
 
-Breakpoint 
-@media (max-width: 767px) 
-@media (max-width: 1023px) 
-
+When generating or modifying CSS, strictly follow the existing design system, CSS custom properties, naming conventions, and available design tokens. Prefer existing tokens over new or hardcoded values.
+For responsive styling, strictly use @media (width <= 1023px) and @media (width <= 767px). Preserve the existing desktop styles as the default and add only necessary responsive overrides.
 
 Primary Objective: Always produce clean, scalable, reusable, accessible, maintainable and performance-optimized AEM Edge Delivery Services code while following Adobe EDS conventions and the existing project architecture.

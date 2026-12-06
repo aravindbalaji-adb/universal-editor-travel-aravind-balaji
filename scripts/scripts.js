@@ -46,6 +46,20 @@ export function moveInstrumentation(from, to) {
 }
 
 /**
+ * Move the Universal Editor field binding found inside a block row to a new element.
+ * @param {Element} row the authored row or cell containing the field
+ * @param {Element} target the element that replaces the field
+ */
+export function moveFieldInstrumentation(row, target) {
+  if (!row || !target) return;
+
+  const selector = '[data-aue-prop], [data-richtext-prop]';
+  const source = row.matches(selector) ? row : row.querySelector(selector);
+
+  if (source) moveInstrumentation(source, target);
+}
+
+/**
  * load fonts.css and set a session storage flag
  */
 async function loadFonts() {

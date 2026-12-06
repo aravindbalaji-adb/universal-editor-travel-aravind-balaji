@@ -144,7 +144,7 @@ For every part, follow the same steps:
 - Each card has an image, place name, short description, and link.
 
 **UE fields for each card:**
-
+    
 - Image and alt text.
 - Optional small label, such as a country or travel style.
 - Destination title.
