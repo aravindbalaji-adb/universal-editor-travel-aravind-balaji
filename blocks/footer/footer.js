@@ -37,7 +37,11 @@ export default async function decorate(block) {
       }
     });
 
-    // social icon links need an accessible name
+    // social icon links need an accessible name and open in a new tab
+    footer.querySelectorAll('.footer-social a[href]').forEach((link) => {
+      link.setAttribute('target', '_blank');
+      link.setAttribute('rel', 'noopener noreferrer');
+    });
     footer.querySelectorAll('.footer-social img').forEach((img) => {
       if (!img.alt) img.setAttribute('aria-hidden', 'true');
     });
