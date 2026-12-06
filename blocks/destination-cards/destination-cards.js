@@ -83,8 +83,9 @@ function createCard(row) {
   return li;
 }
 
-function createHeader(rows) {
-  const [headingRow, subheadingRow, linkRow] = rows;
+function createHeader(row) {
+  // Destination Header item cells: heading, subheading, view-all link (label merged in).
+  const [headingRow, subheadingRow, linkRow] = [...row.children];
 
   const heading = createText('h2', 'destination-cards-heading', headingRow);
   const subheading = createText('p', 'destination-cards-subheading', subheadingRow);
@@ -102,10 +103,9 @@ function createHeader(rows) {
   }
 
   const parts = [heading, subheading, link].filter(Boolean);
-  if (!parts.length) return null;
-
   const header = document.createElement('header');
   header.className = 'destination-cards-header';
+  moveInstrumentation(row, header);
   header.append(...parts);
   return header;
 }
@@ -115,11 +115,11 @@ function createHeader(rows) {
  * @param {Element} block The block element
  */
 export default function decorate(block) {
-  // Region fields are single-cell rows that come before the card rows.
+  // The 3-cell row is the Destination Header item; 5-cell rows are Destination Cards.
   const rows = [...block.children];
-  const headerRows = rows.filter((row) => row.children.length === 1);
-  const header = createHeader(headerRows);
-  const cards = rows.filter((row) => row.children.length > 1).map(createCard);
+  const headerRow = rows.find((row) => row.children.length === 3);
+  const header = headerRow ? createHeader(headerRow) : null;
+  const cards = rows.filter((row) => row !== headerRow).map(createCard);
 
   if (!header && !cards.length) {
     block.replaceChildren();

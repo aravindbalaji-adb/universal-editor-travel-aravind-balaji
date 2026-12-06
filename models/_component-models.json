@@ -161,7 +161,7 @@
     ]
   },
   {
-    "id": "destination-cards",
+    "id": "destination-header",
     "fields": [
       {
         "component": "text",

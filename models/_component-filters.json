@@ -24,7 +24,7 @@
   },
   {
     "id": "destination-cards",
-    "components": ["destination-card"]
+    "components": ["destination-header", "destination-card"]
   },
   {
     "id": "columns",
