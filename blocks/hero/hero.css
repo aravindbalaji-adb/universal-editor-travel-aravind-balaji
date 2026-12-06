@@ -1,4 +1,4 @@
-@import url("./hero-banner.css");
+@import url("./variants/hero-banner.css");
 
 .hero-container .hero-wrapper {
   max-width: unset;

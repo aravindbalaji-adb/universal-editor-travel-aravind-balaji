@@ -12,8 +12,8 @@ export default async function decorate(block) {
 
   if (block.classList.contains('feature')) {
     const [{ default: decorateFeature }] = await Promise.all([
-      import('./feature-cards.js'),
-      loadCSS(`${window.hlx.codeBasePath}/blocks/cards/feature-cards.css`),
+      import('./variants/feature-cards.js'),
+      loadCSS(`${window.hlx.codeBasePath}/blocks/cards/variants/feature-cards.css`),
     ]);
     decorateFeature(block, headerRows, itemRows);
     return;

@@ -1,5 +1,6 @@
-import { createOptimizedPicture } from '../../scripts/aem.js';
-import { moveInstrumentation, moveFieldInstrumentation } from '../../scripts/scripts.js';
+import { createOptimizedPicture } from '../../../scripts/aem.js';
+import { moveInstrumentation, moveFieldInstrumentation } from '../../../scripts/scripts.js';
+import { createTextElement } from '../../../scripts/helper.js';
 
 // Cell order follows the feature-card model; imageAlt merges into the image cell
 // and linkText merges into the link cell.
@@ -23,14 +24,7 @@ function getText(cell) {
 }
 
 function createText(tagName, className, cell) {
-  const text = getText(cell);
-  if (!text) return null;
-
-  const element = document.createElement(tagName);
-  element.className = className;
-  element.textContent = text;
-  moveFieldInstrumentation(cell, element);
-  return element;
+  return createTextElement(tagName, className, getText(cell), cell);
 }
 
 function createMedia(cell, fallbackAlt) {
