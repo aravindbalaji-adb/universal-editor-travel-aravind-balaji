@@ -1,7 +1,7 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import { moveInstrumentation, moveFieldInstrumentation } from '../../scripts/scripts.js';
 
-// Cell order follows the destination-card model; imageAlt merges into the image cell
+// Cell order follows the feature-card model; imageAlt merges into the image cell
 // and linkText merges into the link cell.
 const CELL_INDEX = {
   image: 0,
@@ -51,7 +51,7 @@ function createMedia(cell, fallbackAlt) {
 }
 
 function createTitle(titleCell, linkCell) {
-  const title = createText('h3', 'destination-cards-title', titleCell);
+  const title = createText('h3', 'feature-cards-title', titleCell);
   const href = linkCell?.querySelector('a[href]')?.getAttribute('href')?.trim();
 
   if (!title || !href) return title;
@@ -69,26 +69,26 @@ function createCard(row) {
   const titleCell = getCell(cells, 'title');
 
   const media = createMedia(getCell(cells, 'image'), getText(titleCell));
-  const eyebrow = createText('p', 'destination-cards-eyebrow', getCell(cells, 'eyebrow'));
+  const eyebrow = createText('p', 'feature-cards-eyebrow', getCell(cells, 'eyebrow'));
   const title = createTitle(titleCell, getCell(cells, 'link'));
-  const description = createText('p', 'destination-cards-description', getCell(cells, 'description'));
+  const description = createText('p', 'feature-cards-description', getCell(cells, 'description'));
 
   const parts = [media, eyebrow, title, description].filter(Boolean);
 
   // Keep empty rows so a newly added card stays selectable in Universal Editor.
   const li = document.createElement('li');
   moveInstrumentation(row, li);
-  if (title?.querySelector('a')) li.classList.add('destination-cards-linked');
+  if (title?.querySelector('a')) li.classList.add('feature-cards-linked');
   li.append(...parts);
   return li;
 }
 
 function createHeader(row) {
-  // Destination Header item cells: heading, subheading, view-all link (label merged in).
+  // Feature Header item cells: heading, subheading, view-all link (label merged in).
   const [headingRow, subheadingRow, linkRow] = [...row.children];
 
-  const heading = createText('h2', 'destination-cards-heading', headingRow);
-  const subheading = createText('p', 'destination-cards-subheading', subheadingRow);
+  const heading = createText('h2', 'feature-cards-heading', headingRow);
+  const subheading = createText('p', 'feature-cards-subheading', subheadingRow);
 
   const anchor = linkRow?.querySelector('a[href]');
   const href = anchor?.getAttribute('href')?.trim();
@@ -96,7 +96,7 @@ function createHeader(row) {
   let link = null;
   if (href && label) {
     link = document.createElement('a');
-    link.className = 'destination-cards-view-all';
+    link.className = 'feature-cards-view-all';
     link.href = href;
     link.textContent = label;
     moveFieldInstrumentation(linkRow, link);
@@ -104,18 +104,18 @@ function createHeader(row) {
 
   const parts = [heading, subheading, link].filter(Boolean);
   const header = document.createElement('header');
-  header.className = 'destination-cards-header';
+  header.className = 'feature-cards-header';
   moveInstrumentation(row, header);
   header.append(...parts);
   return header;
 }
 
 /**
- * Decorates the Destination Cards block.
+ * Decorates the Feature Cards block.
  * @param {Element} block The block element
  */
 export default function decorate(block) {
-  // The 3-cell row is the Destination Header item; 5-cell rows are Destination Cards.
+  // The 3-cell row is the Feature Header item; 5-cell rows are Feature Cards.
   const rows = [...block.children];
   const headerRow = rows.find((row) => row.children.length === 3);
   const header = headerRow ? createHeader(headerRow) : null;

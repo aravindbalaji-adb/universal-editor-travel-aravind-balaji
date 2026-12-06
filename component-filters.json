@@ -14,7 +14,7 @@
       "title",
       "hero",
       "cards",
-      "destination-cards",
+      "feature-cards",
       "columns",
       "introductory",
       "fragment"
@@ -27,10 +27,10 @@
     ]
   },
   {
-    "id": "destination-cards",
+    "id": "feature-cards",
     "components": [
-      "destination-header",
-      "destination-card"
+      "feature-header",
+      "feature-card"
     ]
   },
   {

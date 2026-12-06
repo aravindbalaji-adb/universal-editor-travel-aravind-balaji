@@ -161,7 +161,7 @@
     ]
   },
   {
-    "id": "destination-header",
+    "id": "feature-header",
     "fields": [
       {
         "component": "text",
@@ -190,7 +190,7 @@
     ]
   },
   {
-    "id": "destination-card",
+    "id": "feature-card",
     "fields": [
       {
         "component": "reference",
@@ -215,7 +215,7 @@
         "component": "text",
         "valueType": "string",
         "name": "title",
-        "label": "Destination Title"
+        "label": "Feature Title"
       },
       {
         "component": "text",
@@ -227,7 +227,7 @@
         "component": "aem-content",
         "valueType": "string",
         "name": "link",
-        "label": "Destination Link"
+        "label": "Feature Link"
       }
     ]
   },
