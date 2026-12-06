@@ -19,7 +19,7 @@
   },
   {
     "id": "cards",
-    "components": ["card", "feature-card"]
+    "components": ["card", "feature-header", "feature-card"]
   },
   {
     "id": "columns",

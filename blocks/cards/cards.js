@@ -2,11 +2,11 @@ import { createOptimizedPicture, loadCSS } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
 
 export default async function decorate(block) {
-  // Block fields (Style, region header) are single-cell rows; cards are multi-cell rows.
+  // The Style field is the only single-cell row;
+  // Feature Header and Feature Card items are multi-cell rows.
   const rows = [...block.children];
-  const fieldRows = rows.filter((row) => row.children.length === 1);
+  const variantRow = rows.find((row) => row.children.length === 1);
   const itemRows = rows.filter((row) => row.children.length > 1);
-  const [variantRow, ...headerRows] = fieldRows;
   const variant = variantRow?.textContent.trim();
   if (variant === 'feature') block.classList.add('feature');
 
@@ -15,7 +15,7 @@ export default async function decorate(block) {
       import('./variants/feature-cards.js'),
       loadCSS(`${window.hlx.codeBasePath}/blocks/cards/variants/feature-cards.css`),
     ]);
-    decorateFeature(block, headerRows, itemRows);
+    decorateFeature(block, itemRows);
     return;
   }
 

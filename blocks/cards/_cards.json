@@ -17,6 +17,21 @@
       }
     },
     {
+      "title": "Feature Header",
+      "id": "feature-header",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Feature Header",
+              "model": "feature-header"
+            }
+          }
+        }
+      }
+    },
+    {
       "title": "Feature Card",
       "id": "feature-card",
       "plugins": {
@@ -66,34 +81,35 @@
               "value": "feature"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "feature-header",
+      "fields": [
         {
           "component": "text",
           "valueType": "string",
           "name": "heading",
-          "label": "Region Heading",
-          "condition": { "===": [{ "var": "variant" }, "feature"] }
+          "label": "Region Heading"
         },
         {
           "component": "text",
           "valueType": "string",
           "name": "subheading",
-          "label": "Region Subheading",
-          "condition": { "===": [{ "var": "variant" }, "feature"] }
+          "label": "Region Subheading"
         },
         {
           "component": "aem-content",
           "valueType": "string",
           "name": "viewAll",
-          "label": "View All Link",
-          "condition": { "===": [{ "var": "variant" }, "feature"] }
+          "label": "View All Link"
         },
         {
           "component": "text",
           "valueType": "string",
           "name": "viewAllText",
-          "label": "View All Label",
-          "condition": { "===": [{ "var": "variant" }, "feature"] }
+          "label": "View All Label"
         }
       ]
     },
@@ -164,6 +180,7 @@
       "id": "cards",
       "components": [
         "card",
+        "feature-header",
         "feature-card"
       ]
     }

@@ -80,40 +80,40 @@ function createCard(row) {
   return li;
 }
 
-function createHeader(headingRow, subheadingRow, linkRow) {
-  const heading = createText('h2', 'feature-heading', headingRow);
-  const subheading = createText('p', 'feature-subheading', subheadingRow);
+// Feature Header item cells: heading, subheading, view all link, view all label.
+function createHeader(row) {
+  const [headingCell, subheadingCell, linkCell, labelCell] = row.children;
+  const heading = createText('h2', 'feature-heading', headingCell);
+  const subheading = createText('p', 'feature-subheading', subheadingCell);
 
-  const anchor = linkRow?.querySelector('a[href]');
-  const href = anchor?.getAttribute('href')?.trim();
-  const label = anchor?.textContent?.trim();
+  const href = linkCell?.querySelector('a[href]')?.getAttribute('href')?.trim() || getText(linkCell);
+  const label = getText(labelCell);
   let link = null;
   if (href && label) {
     link = document.createElement('a');
     link.className = 'feature-view-all';
     link.href = href;
     link.textContent = label;
-    moveFieldInstrumentation(linkRow, link);
+    moveFieldInstrumentation(linkCell, link);
   }
-
-  const parts = [heading, subheading, link].filter(Boolean);
-  if (!parts.length) return null;
 
   const header = document.createElement('header');
   header.className = 'feature-header';
-  header.append(...parts);
+  header.append(...[heading, subheading, link].filter(Boolean));
+  moveInstrumentation(row, header);
   return header;
 }
 
 /**
- * Renders the Feature variant of the Cards block: region header plus a grid of cards.
+ * Renders the Feature variant of the Cards block:
+ * an optional Feature Header plus a grid of Feature Cards.
  * @param {Element} block The cards block element
- * @param {Element[]} fieldRows Single-cell block field rows (heading, subheading, view all)
- * @param {Element[]} cardRows Feature Card item rows
+ * @param {Element[]} itemRows Feature Header (4 cells) and Feature Card (5 cells) item rows
  */
-export default function decorateFeature(block, fieldRows, cardRows) {
-  const [headingRow, subheadingRow, linkRow] = fieldRows;
-  const content = [createHeader(headingRow, subheadingRow, linkRow)];
+export default function decorateFeature(block, itemRows) {
+  const headerRow = itemRows.find((row) => row.children.length === 4);
+  const cardRows = itemRows.filter((row) => row !== headerRow);
+  const content = [headerRow && createHeader(headerRow)];
 
   if (cardRows.length) {
     const list = document.createElement('ul');
