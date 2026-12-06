@@ -86,13 +86,16 @@ function createCard(row) {
 }
 
 // Feature Header item cells: heading, subheading, view all link, view all label.
+// The label cell can be missing in saved content, so the label falls back to the link text.
 function createHeader(row) {
   const [headingCell, subheadingCell, linkCell, labelCell] = row.children;
+  console.log("linkCell, labelCell: ", linkCell, labelCell);
   const heading = createText('h2', 'feature-heading', headingCell);
   const subheading = createText('p', 'feature-subheading', subheadingCell);
-
   const href = getHref(linkCell);
-  const label = getText(labelCell);
+  console.log("href: ", href);
+  const label = getText(labelCell) || getText(linkCell);
+  console.log("label: ", label);
   let link = null;
   if (href && label) {
     link = document.createElement('a');
@@ -112,7 +115,7 @@ function createHeader(row) {
 // Universal Editor sets data-aue-model on item rows; published pages only have the cell count.
 function isHeaderRow(row) {
   if (row.dataset.aueModel) return row.dataset.aueModel === 'feature-header';
-  return row.children.length === 4;
+  return row.children.length === 3 || row.children.length === 4;
 }
 
 /**
