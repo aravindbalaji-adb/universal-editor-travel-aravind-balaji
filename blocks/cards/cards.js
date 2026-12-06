@@ -2,13 +2,14 @@ import { createOptimizedPicture, loadCSS } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
 
 export default async function decorate(block) {
-  // The Style field is the only single-cell row;
-  // Feature Header and Feature Card items are multi-cell rows.
+  // The Style field is the only single-cell row. Feature Header (4 cells) and
+  // Feature Card (5 cells) items have more cells than a default Card (2 cells).
   const rows = [...block.children];
   const variantRow = rows.find((row) => row.children.length === 1);
   const itemRows = rows.filter((row) => row.children.length > 1);
   const variant = variantRow?.textContent.trim();
-  if (variant === 'feature') block.classList.add('feature');
+  const hasFeatureItems = itemRows.some((row) => row.children.length > 2);
+  if (variant === 'feature' || hasFeatureItems) block.classList.add('feature');
 
   if (block.classList.contains('feature')) {
     const [{ default: decorateFeature }] = await Promise.all([
