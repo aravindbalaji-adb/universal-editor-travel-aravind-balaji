@@ -23,6 +23,11 @@ function getText(cell) {
   return cell?.textContent?.trim() ?? '';
 }
 
+// Content picker fields may hold an anchor or only the authored path text.
+function getHref(cell) {
+  return cell?.querySelector('a[href]')?.getAttribute('href')?.trim() || getText(cell);
+}
+
 function createText(tagName, className, cell) {
   return createTextElement(tagName, className, getText(cell), cell);
 }
@@ -46,7 +51,7 @@ function createMedia(cell, fallbackAlt) {
 
 function createTitle(titleCell, linkCell) {
   const title = createText('h3', 'feature-title', titleCell);
-  const href = linkCell?.querySelector('a[href]')?.getAttribute('href')?.trim();
+  const href = getHref(linkCell);
 
   if (!title || !href) return title;
 
@@ -86,7 +91,7 @@ function createHeader(row) {
   const heading = createText('h2', 'feature-heading', headingCell);
   const subheading = createText('p', 'feature-subheading', subheadingCell);
 
-  const href = linkCell?.querySelector('a[href]')?.getAttribute('href')?.trim() || getText(linkCell);
+  const href = getHref(linkCell);
   const label = getText(labelCell);
   let link = null;
   if (href && label) {
