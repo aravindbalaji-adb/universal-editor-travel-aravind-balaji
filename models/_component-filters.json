@@ -12,7 +12,7 @@
       "title",
       "hero",
       "cards",
-      "feature-cards",
+      "feature",
       "columns",
       "introductory",
       "fragment"
@@ -23,7 +23,7 @@
     "components": ["card"]
   },
   {
-    "id": "feature-cards",
+    "id": "feature",
     "components": ["feature-header", "feature-card"]
   },
   {

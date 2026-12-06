@@ -161,6 +161,27 @@
     ]
   },
   {
+    "id": "feature",
+    "fields": [
+      {
+        "component": "select",
+        "name": "variant",
+        "label": "Style",
+        "value": "default",
+        "options": [
+          {
+            "name": "Default (single card)",
+            "value": "default"
+          },
+          {
+            "name": "Feature Cards (grid with header)",
+            "value": "feature-cards"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "feature-header",
     "fields": [
       {
