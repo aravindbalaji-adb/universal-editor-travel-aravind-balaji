@@ -68,12 +68,9 @@
  @media (width >=900px) {
    footer .footer>div {
      grid-template-columns: 2fr repeat(3, 1fr);
-     padding: 40px 32px 24px;
-   }
-
-   footer .footer>div {
      grid-template-rows: min-content 1fr auto;
      row-gap: 1rem;
+     padding: 40px 32px 24px;
    }
 
    footer .footer .footer-brand {
