@@ -104,14 +104,20 @@ function createHeader(row) {
   return header;
 }
 
+// Universal Editor sets data-aue-model on item rows; published pages only have the cell count.
+function isHeaderRow(row) {
+  if (row.dataset.aueModel) return row.dataset.aueModel === 'feature-header';
+  return row.children.length === 4;
+}
+
 /**
  * Renders the Feature variant of the Cards block:
  * an optional Feature Header plus a grid of Feature Cards.
  * @param {Element} block The cards block element
- * @param {Element[]} itemRows Feature Header (4 cells) and Feature Card (5 cells) item rows
+ * @param {Element[]} itemRows Feature Header and Feature Card item rows
  */
 export default function decorateFeature(block, itemRows) {
-  const headerRow = itemRows.find((row) => row.children.length === 4);
+  const headerRow = itemRows.find(isHeaderRow);
   const cardRows = itemRows.filter((row) => row !== headerRow);
   const content = [headerRow && createHeader(headerRow)];
 

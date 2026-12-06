@@ -24,6 +24,7 @@
   grid-column: 1;
   margin: 0;
   font-size: var(--heading-font-size-l);
+  font-weight: 700;
   line-height: 1.1;
   text-transform: uppercase;
 }
@@ -31,7 +32,7 @@
 .feature .feature-subheading {
   grid-column: 1;
   margin: 0;
-  color: var(--dark-color);
+  color: #6b6b6b;
   font-size: 0.875rem;
 }
 
