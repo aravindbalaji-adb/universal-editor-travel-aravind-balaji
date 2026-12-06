@@ -114,6 +114,21 @@
           }
         },
         {
+          "title": "Feature Header",
+          "id": "feature-header",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Feature Header",
+                  "model": "feature-header"
+                }
+              }
+            }
+          }
+        },
+        {
           "title": "Feature Card",
           "id": "feature-card",
           "plugins": {
