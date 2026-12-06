@@ -1,3 +1,5 @@
+import { moveInstrumentation } from '../../scripts/scripts.js';
+
 const FIELD_INDEX = {
   image: 0, // imageAlt is merged into the image cell by Universal Editor
   text: 1, // authored rich text: heading followed by paragraph(s)
@@ -6,6 +8,16 @@ const FIELD_INDEX = {
 
 function getRow(rows, fieldName) {
   return rows[FIELD_INDEX[fieldName]] ?? null;
+}
+
+// Keeps the Universal Editor field binding so the field stays in the content tree.
+function moveFieldInstrumentation(row, target) {
+  if (!row || !target) return;
+
+  const selector = '[data-aue-prop], [data-richtext-prop]';
+  const source = row.matches(selector) ? row : row.querySelector(selector);
+
+  if (source) moveInstrumentation(source, target);
 }
 
 function createImage(row) {
@@ -40,6 +52,7 @@ function createButton(row) {
   button.className = 'button primary introductory-cta';
   button.href = href;
   button.textContent = label;
+  moveFieldInstrumentation(row, button);
   return button;
 }
 
@@ -47,12 +60,20 @@ export default function decorate(block) {
   const rows = [...block.children];
 
   const media = createImage(getRow(rows, 'image'));
-  const textNodes = getTextContent(getRow(rows, 'text'));
+  const textRow = getRow(rows, 'text');
+  const textNodes = getTextContent(textRow);
   const button = createButton(getRow(rows, 'link'));
 
   const body = document.createElement('div');
   body.className = 'introductory-body';
-  body.append(...textNodes);
+
+  if (textNodes.length) {
+    const copy = document.createElement('div');
+    copy.className = 'introductory-copy';
+    copy.append(...textNodes);
+    moveFieldInstrumentation(textRow, copy);
+    body.append(copy);
+  }
   if (button) body.append(button);
 
   block.replaceChildren(...[media, body.children.length ? body : null].filter(Boolean));

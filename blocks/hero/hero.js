@@ -1,3 +1,5 @@
+import { moveInstrumentation } from '../../scripts/scripts.js';
+
 const FIELD_INDEX = {
   variant: 0,
   image: 1, // imageAlt is merged into the image cell by Universal Editor
@@ -30,7 +32,17 @@ function getLink(row) {
   return anchorHref || getText(row);
 }
 
-function createTextElement(tagName, className, value) {
+// Keeps the Universal Editor field binding so the field stays in the content tree.
+function moveFieldInstrumentation(row, target) {
+  if (!row || !target) return;
+
+  const selector = '[data-aue-prop], [data-richtext-prop]';
+  const source = row.matches(selector) ? row : row.querySelector(selector);
+
+  if (source) moveInstrumentation(source, target);
+}
+
+function createTextElement(tagName, className, value, row) {
   const text = value?.trim() ?? '';
 
   if (!text) return null;
@@ -38,6 +50,7 @@ function createTextElement(tagName, className, value) {
   const element = document.createElement(tagName);
   element.className = className;
   element.textContent = text;
+  moveFieldInstrumentation(row, element);
 
   return element;
 }
@@ -52,7 +65,7 @@ function isExternalLink(href) {
   }
 }
 
-function createCta(label, href, variant) {
+function createCta(label, href, variant, labelRow) {
   const normalizedLabel = label?.trim() ?? '';
   const normalizedHref = href?.trim() ?? '';
 
@@ -65,6 +78,7 @@ function createCta(label, href, variant) {
   cta.href = normalizedHref;
   cta.textContent = normalizedLabel;
   cta.dataset.linkType = external ? 'external' : 'internal';
+  moveFieldInstrumentation(labelRow, cta);
 
   if (external) {
     cta.target = '_blank';
@@ -122,19 +136,23 @@ function createMedia(imageRow) {
 function createActions({
   primaryLabel,
   primaryLink,
+  primaryRow,
   secondaryLabel,
   secondaryLink,
+  secondaryRow,
 }) {
   const primaryCta = createCta(
     primaryLabel,
     primaryLink,
     'primary',
+    primaryRow,
   );
 
   const secondaryCta = createCta(
     secondaryLabel,
     secondaryLink,
     'secondary',
+    secondaryRow,
   );
 
   if (!primaryCta && !secondaryCta) return null;
@@ -210,16 +228,19 @@ function decorateHeroBanner(block) {
       'p',
       'hero-banner-eyebrow',
       eyebrowText,
+      getRow(rows, 'eyebrow'),
     );
     const heading = createTextElement(
       'h1',
       'hero-banner-heading',
       headingText,
+      getRow(rows, 'heading'),
     );
     const description = createTextElement(
       'p',
       'hero-banner-description',
       descriptionText,
+      getRow(rows, 'description'),
     );
 
     if (eyebrow) content.append(eyebrow);
@@ -229,8 +250,10 @@ function decorateHeroBanner(block) {
     const actions = createActions({
       primaryLabel: primaryCtaLabel,
       primaryLink: primaryCtaLink,
+      primaryRow: getRow(rows, 'primaryCtaLabel'),
       secondaryLabel: secondaryCtaLabel,
       secondaryLink: secondaryCtaLink,
+      secondaryRow: getRow(rows, 'secondaryCtaLabel'),
     });
 
     if (actions) content.append(actions);
