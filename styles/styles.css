@@ -14,10 +14,8 @@
 @import url("../design-system/base/spacing.css");
 @import url("../design-system/base/shadows.css");
 @import url("../design-system/base/typography.css");
-
 @import url("../design-system/tokens/button.css");
 @import url("../design-system/tokens/form-control.css");
-
 @import url("../design-system/components/button.css");
 @import url("../design-system/components/form-controls.css");
 @import url("../design-system/components/toast.css");
@@ -34,8 +32,8 @@
   --link-hover-color: #1d3ecf;
 
   /* fonts */
-  --body-font-family: "Inter", Arial, sans-serif;
-  --heading-font-family: "Inter", Arial, sans-serif;
+  --body-font-family: "Inter", arial, sans-serif;
+  --heading-font-family: "Inter", arial, sans-serif;
 
   /* nav height */
   --nav-height: 4rem;

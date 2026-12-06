@@ -187,5 +187,3 @@ async function loadPage() {
 }
 
 loadPage();
-
-
