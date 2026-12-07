@@ -59,5 +59,7 @@ export default async function decorate(block) {
   } catch (error) {
     block.textContent = '';
     block.setAttribute('data-footer-error', 'true');
+    // eslint-disable-next-line no-console
+    console.error('Unable to decorate footer.', error);
   }
 }

@@ -15,21 +15,26 @@ function decorateDefaultHero(rows, hasVariantRow) {
 export default function decorate(block) {
   if (!block) return;
 
-  const rows = [...(block.children ?? [])];
-  const variant = getText(getRow(rows, 'variant'))
-    .toLowerCase()
-    .replace(/\s+/g, '-');
-  const hasVariantRow = variant === 'default' || variant === 'hero-banner';
+  try {
+    const rows = [...(block.children ?? [])];
+    const variant = getText(getRow(rows, 'variant'))
+      .toLowerCase()
+      .replace(/\s+/g, '-');
+    const hasVariantRow = variant === 'default' || variant === 'hero-banner';
 
-  if (variant === 'hero-banner') {
-    block.classList.add('hero-banner');
-  } else if (hasVariantRow) {
-    block.classList.remove('hero-banner');
-  }
+    if (variant === 'hero-banner') {
+      block.classList.add('hero-banner');
+    } else if (hasVariantRow) {
+      block.classList.remove('hero-banner');
+    }
 
-  if (block.classList.contains('hero-banner')) {
-    decorateHeroBanner(block);
-  } else {
-    decorateDefaultHero(rows, hasVariantRow);
+    if (block.classList.contains('hero-banner')) {
+      decorateHeroBanner(block);
+    } else {
+      decorateDefaultHero(rows, hasVariantRow);
+    }
+  } catch (error) {
+    // eslint-disable-next-line no-console
+    console.error('Unable to decorate hero.', error);
   }
 }

@@ -48,15 +48,7 @@
           "valueType": "string",
           "name": "imageAlt",
           "label": "Alt",
-          "value": "",
-          "condition": {
-            "===": [
-              {
-                "var": "variant"
-              },
-              "default"
-            ]
-          }
+          "value": ""
         },
         {
           "component": "richtext",

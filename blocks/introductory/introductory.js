@@ -47,24 +47,29 @@ function createButton(row) {
 }
 
 export default function decorate(block) {
-  const rows = [...block.children];
+  try {
+    const rows = [...block.children];
 
-  const media = createImage(getRow(rows, 'image'));
-  const textRow = getRow(rows, 'text');
-  const textNodes = getTextContent(textRow);
-  const button = createButton(getRow(rows, 'link'));
+    const media = createImage(getRow(rows, 'image'));
+    const textRow = getRow(rows, 'text');
+    const textNodes = getTextContent(textRow);
+    const button = createButton(getRow(rows, 'link'));
 
-  const body = document.createElement('div');
-  body.className = 'introductory-body';
+    const body = document.createElement('div');
+    body.className = 'introductory-body';
 
-  if (textNodes.length) {
-    const copy = document.createElement('div');
-    copy.className = 'introductory-copy';
-    copy.append(...textNodes);
-    moveFieldInstrumentation(textRow, copy);
-    body.append(copy);
+    if (textNodes.length) {
+      const copy = document.createElement('div');
+      copy.className = 'introductory-copy';
+      copy.append(...textNodes);
+      moveFieldInstrumentation(textRow, copy);
+      body.append(copy);
+    }
+    if (button) body.append(button);
+
+    block.replaceChildren(...[media, body.children.length ? body : null].filter(Boolean));
+  } catch (error) {
+    // eslint-disable-next-line no-console
+    console.error('Unable to decorate introductory block.', error);
   }
-  if (button) body.append(button);
-
-  block.replaceChildren(...[media, body.children.length ? body : null].filter(Boolean));
 }

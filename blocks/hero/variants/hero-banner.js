@@ -71,7 +71,16 @@ function configureImage(image) {
   image.loading = 'eager';
   image.decoding = 'async';
   image.fetchPriority = 'high';
-  image.alt = '';
+}
+
+function createMediaContainer(image, content) {
+  const media = document.createElement('div');
+  media.className = 'hero-banner-media';
+  // Decorative unless the author supplied alt text.
+  if (!image?.alt) media.setAttribute('aria-hidden', 'true');
+  media.append(content);
+
+  return media;
 }
 
 function createMedia(imageRow) {
@@ -80,18 +89,18 @@ function createMedia(imageRow) {
   if (sourcePicture) {
     const sourceImg = sourcePicture.querySelector('img');
     const picture = sourceImg?.src
-      ? createOptimizedPicture(sourceImg.src, '', true, HERO_BREAKPOINTS)
+      ? createOptimizedPicture(
+        sourceImg.src,
+        sourceImg.getAttribute('alt')?.trim() ?? '',
+        true,
+        HERO_BREAKPOINTS,
+      )
       : sourcePicture.cloneNode(true);
     const image = picture.querySelector('img');
 
     configureImage(image);
 
-    const media = document.createElement('div');
-    media.className = 'hero-banner-media';
-    media.setAttribute('aria-hidden', 'true');
-    media.append(picture);
-
-    return media;
+    return createMediaContainer(image, picture);
   }
 
   const sourceImage = imageRow?.querySelector('img') ?? null;
@@ -101,12 +110,7 @@ function createMedia(imageRow) {
   const image = sourceImage.cloneNode(true);
   configureImage(image);
 
-  const media = document.createElement('div');
-  media.className = 'hero-banner-media';
-  media.setAttribute('aria-hidden', 'true');
-  media.append(image);
-
-  return media;
+  return createMediaContainer(image, image);
 }
 
 function createActions({

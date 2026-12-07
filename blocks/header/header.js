@@ -117,11 +117,12 @@ function toggleMenu(nav, navSections, forceExpanded = null) {
  * loads and decorates the header, mainly the nav
  * @param {Element} block The header block element
  */
-export default async function decorate(block) {
+async function buildHeader(block) {
   // load nav as fragment
   const navMeta = getMetadata('nav');
   const navPath = navMeta ? new URL(navMeta, window.location).pathname : '/nav';
   const fragment = await loadFragment(navPath);
+  if (!fragment) throw new Error(`Navigation fragment not found: ${navPath}`);
 
   // decorate nav DOM
   block.textContent = '';
@@ -187,4 +188,15 @@ export default async function decorate(block) {
   navWrapper.className = 'nav-wrapper';
   navWrapper.append(nav);
   block.append(navWrapper);
+}
+
+export default async function decorate(block) {
+  try {
+    await buildHeader(block);
+  } catch (error) {
+    block.textContent = '';
+    block.dataset.headerError = 'true';
+    // eslint-disable-next-line no-console
+    console.error('Unable to decorate header.', error);
+  }
 }

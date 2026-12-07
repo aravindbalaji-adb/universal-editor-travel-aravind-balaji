@@ -26,7 +26,7 @@ function isHeaderRow(row) {
   return row.children.length < CARD_CELLS;
 }
 
-export default async function decorate(block) {
+async function buildCards(block) {
   // The block Style field is the only single-cell row.
   const rows = [...block.children];
   const variantRow = rows.find((row) => row.children.length === 1);
@@ -57,4 +57,14 @@ export default async function decorate(block) {
     ul.append(li);
   });
   block.replaceChildren(...[headerRow && feature.createHeader(headerRow), ul].filter(Boolean));
+}
+
+export default async function decorate(block) {
+  try {
+    await buildCards(block);
+  } catch (error) {
+    // Original authored rows stay in place if decoration fails.
+    // eslint-disable-next-line no-console
+    console.error('Unable to decorate cards.', error);
+  }
 }
