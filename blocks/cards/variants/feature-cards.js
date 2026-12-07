@@ -2,13 +2,13 @@ import { createOptimizedPicture } from '../../../scripts/aem.js';
 import { moveInstrumentation, moveFieldInstrumentation } from '../../../scripts/scripts.js';
 import { createTextElement } from '../../../scripts/helper.js';
 
-// Cell order follows the card model extended with eyebrow and link.
-// The text cell holds the title first, then the description.
+// Cell order follows the card model.
 const CELL_INDEX = {
   image: 0,
-  text: 1,
-  eyebrow: 2,
-  link: 3,
+  eyebrow: 1,
+  title: 2,
+  description: 3,
+  link: 4,
 };
 
 const IMAGE_WIDTH = 750;
@@ -63,12 +63,12 @@ function createTitle(titleCell, linkCell) {
 }
 
 function buildCard(cells, tagName) {
-  const [titleCell, descriptionCell] = getCell(cells, 'text')?.children ?? [];
+  const titleCell = getCell(cells, 'title');
 
   const media = createMedia(getCell(cells, 'image'), getText(titleCell));
   const eyebrow = createText('p', 'feature-eyebrow', getCell(cells, 'eyebrow'));
   const title = createTitle(titleCell, getCell(cells, 'link'));
-  const description = createText('p', 'feature-description', descriptionCell);
+  const description = createText('p', 'feature-description', getCell(cells, 'description'));
 
   const card = document.createElement(tagName);
   card.className = 'feature-card';

@@ -156,17 +156,23 @@
         "multi": false
       },
       {
-        "component": "richtext",
-        "name": "text",
-        "value": "",
-        "label": "Text",
-        "valueType": "string"
-      },
-      {
         "component": "text",
         "valueType": "string",
         "name": "eyebrow",
-        "label": "Eyebrow (country or region)"
+        "label": "Eyebrow"
+      },
+      {
+        "component": "richtext",
+        "name": "text",
+        "value": "",
+        "label": "Title",
+        "valueType": "string"
+      },
+      {
+        "component": "textarea",
+        "valueType": "string",
+        "name": "description",
+        "label": "Description"
       },
       {
         "component": "aem-content",
