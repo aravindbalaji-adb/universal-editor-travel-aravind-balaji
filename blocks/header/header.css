@@ -15,7 +15,7 @@ header nav {
   gap: 2rem;
   width: 100%;
   height: var(--nav-height);
-  padding: 1rem 2rem;
+  padding: 1rem var(--layout-padding-inline);
   font-family: var(--body-font-family);
 }
 
@@ -45,8 +45,8 @@ header nav a:any-link {
   color: currentcolor;
 }
 
-header nav a:hover{
-  text-decoration:none;
+header nav a:hover {
+  text-decoration: none;
 }
 
 /* hamburger */
@@ -72,7 +72,7 @@ header nav .nav-hamburger button {
   white-space: initial;
 }
 
-header nav .nav-hamburger-icon{
+header nav .nav-hamburger-icon {
   cursor: pointer;
 }
 
@@ -237,7 +237,7 @@ header nav .nav-tools {
   flex: 0 0 auto;
 }
 
-@media (width <= 1023px) {
+@media (width <=1023px) {
   header .nav-wrapper {
     position: fixed;
   }
@@ -255,7 +255,8 @@ header nav .nav-tools {
     justify-content: space-between;
     gap: 1.5rem;
     max-width: 78rem;
-    padding: 0 2rem;
+    padding: 0.7rem var(--layout-padding-inline);
+
   }
 
   header nav .button-wrapper a.button {
@@ -337,10 +338,11 @@ header nav .nav-tools {
   }
 }
 
-@media (width <= 767px) {
+@media (width <=767px) {
   header nav {
     gap: 0.75rem;
-    padding: 0 1rem;
+    padding: 0.5rem var(--layout-padding-inline);
+
   }
 
   header nav .nav-sections ul {

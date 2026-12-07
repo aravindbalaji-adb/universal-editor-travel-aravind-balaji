@@ -1,9 +1,3 @@
-main>.section:has(.cards-wrapper)>.cards-wrapper {
-  max-width: unset;
-  margin: unset;
-  padding: 0 3rem 4rem
-}
-
 .feature {
   --feature-gap: var(--space-6);
   --feature-padding: var(--space-4);
@@ -11,6 +5,18 @@ main>.section:has(.cards-wrapper)>.cards-wrapper {
   --feature-radius: var(--radius-sm);
   --feature-border: var(--color-border);
   --feature-accent-text: var(--color-text-inverse);
+}
+
+main>.section:has(.cards-wrapper)>.cards-wrapper {
+  max-width: unset;
+  margin: unset;
+  padding: 0 var(--layout-padding-inline)
+}
+
+.cards-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
 }
 
 .feature:empty {
@@ -154,7 +160,7 @@ main>.section:has(.cards-wrapper)>.cards-wrapper {
 
 @media (width <=1023px) {
   main>.section:has(.cards-wrapper)>.cards-wrapper {
-    padding: 0 2.5rem 4rem
+    padding: 0 var(--layout-padding-inline);
   }
 
   .feature>ul {
@@ -164,7 +170,7 @@ main>.section:has(.cards-wrapper)>.cards-wrapper {
 
 @media (width <=767px) {
   main>.section:has(.cards-wrapper)>.cards-wrapper {
-    padding: 0 2rem 4rem
+    padding: 0 var(--layout-padding-inline);
   }
 
   .feature>ul {

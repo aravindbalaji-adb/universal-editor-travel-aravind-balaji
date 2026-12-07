@@ -10,7 +10,7 @@ main>.section:has(.introductory-wrapper)>.introductory-wrapper {
   flex-direction: row;
   align-items: center;
   gap: 3rem;
-  padding: 0 6rem 4rem;
+  padding: 0 var(--layout-padding-inline);
   font-family: var(--body-font-family);
 }
 
@@ -54,7 +54,7 @@ main>.section:has(.introductory-wrapper)>.introductory-wrapper {
   font-weight: bold;
   font-size: var(--body-font-size-l, 1rem)
 }
-   
+
 /* cta */
 .introductory .introductory-cta {
   margin-top: 0.5rem;
@@ -66,19 +66,19 @@ main>.section:has(.introductory-wrapper)>.introductory-wrapper {
 }
 
 
-@media (width <= 1023px) {
+@media (width <=1023px) {
   .introductory {
     gap: 2rem;
-    padding: 0 2.5rem 3rem;
+    padding: 0 var(--layout-padding-inline);
   }
 }
 
-@media (width <= 767px) {
+@media (width <=767px) {
   .introductory {
     flex-direction: column;
     align-items: stretch;
     gap: 1.5rem;
-    padding: 0 2rem 3rem;
+    padding: 0 var(--layout-padding-inline);
   }
 
   .introductory.image-right .introductory-media {

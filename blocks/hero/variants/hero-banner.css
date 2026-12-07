@@ -2,6 +2,10 @@
    HERO BANNER VARIANT
    Default: Desktop 1280px+
 ============================================ */
+.section.hero-container {
+  margin: 0;
+  padding: 0;
+}
 
 .hero.hero-banner {
   --hero-banner-layout-width: 75rem;
@@ -14,6 +18,7 @@
   margin: var(--space-0);
   overflow: hidden;
   color: var(--color-text-inverse);
+  padding: 0;
 
 }
 
@@ -86,12 +91,12 @@
 ============================================ */
 
 .hero.hero-banner .hero-banner-body {
-  padding: var(--space-16);
   width: 100%;
-  min-height: 20rem;
+  min-height: 28rem;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
+  padding:0 var(--layout-padding-inline) 4rem var(--layout-padding-inline)
 }
 
 .hero.hero-banner .hero-banner-body>* {
@@ -215,26 +220,13 @@
   font-weight: var(--font-weight-regular);
   line-height: var(--line-height-normal);
 }
-
-
-/* ============================================
-   LAPTOP
-   <= 1279px
-============================================ */
-
-@media (width <=1279px) {
-  .hero.hero-banner .hero-banner-body {
-    padding: var(--space-16);
-    min-height: 24rem;
-  }
-}
-
+ 
 
 /* ============================================
    TABLET
    <= 1023px
 ============================================ */
-@media (width <= 1023px) {
+@media (width <=1023px) {
   .hero.hero-banner {
     --hero-banner-min-height: 36rem;
     --hero-banner-copy-width: 34rem;
@@ -254,13 +246,13 @@
     margin-top: var(--space-4);
     font-size: var(--body-font-size-m);
   }
-
-  .hero.hero-banner .hero-banner-body {
-    padding: var(--space-12);
-  }
-
+ 
   .hero.hero-banner .hero-banner-actions {
     margin-top: var(--space-6);
+  }
+  .hero.hero-banner .hero-banner-body {
+    min-height: 28rem;
+    padding:0 var(--layout-padding-inline) 3rem var(--layout-padding-inline)
   }
 
   .hero.hero-banner .hero-banner-cta:any-link {
@@ -276,7 +268,7 @@
    MOBILE
    <= 767px
 ============================================ */
-@media (width <= 767px) {
+@media (width <=767px) {
 
   .hero.hero-banner .hero-banner-eyebrow {
     font-size: var(--body-font-size-s);
@@ -296,8 +288,8 @@
   }
 
   .hero.hero-banner .hero-banner-body {
-    padding: var(--space-8, 2rem);
     min-height: 28rem;
+    padding:0 var(--layout-padding-inline) 2.5rem var(--layout-padding-inline)
   }
 
   /*
