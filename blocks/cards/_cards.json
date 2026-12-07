@@ -102,6 +102,22 @@
       "id": "card",
       "fields": [
         {
+          "component": "select",
+          "name": "cardStyle",
+          "label": "Style",
+          "value": "default",
+          "options": [
+            {
+              "name": "Default",
+              "value": "default"
+            },
+            {
+              "name": "Feature",
+              "value": "feature"
+            }
+          ]
+        },
+        {
           "component": "reference",
           "valueType": "string",
           "name": "image",
@@ -112,7 +128,15 @@
           "component": "text",
           "valueType": "string",
           "name": "eyebrow",
-          "label": "Eyebrow"
+          "label": "Eyebrow",
+          "condition": {
+            "===": [
+              {
+                "var": "cardStyle"
+              },
+              "feature"
+            ]
+          }
         },
         {
           "component": "richtext",
@@ -125,13 +149,29 @@
           "component": "textarea",
           "valueType": "string",
           "name": "description",
-          "label": "Description"
+          "label": "Description",
+          "condition": {
+            "===": [
+              {
+                "var": "cardStyle"
+              },
+              "feature"
+            ]
+          }
         },
         {
           "component": "aem-content",
           "valueType": "string",
           "name": "link",
-          "label": "Link"
+          "label": "Link",
+          "condition": {
+            "===": [
+              {
+                "var": "cardStyle"
+              },
+              "feature"
+            ]
+          }
         }
       ]
     }
