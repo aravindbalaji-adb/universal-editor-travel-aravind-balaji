@@ -14,7 +14,6 @@
   margin: var(--space-0);
   overflow: hidden;
   color: var(--color-text-inverse);
-  padding: 2.5rem 2rem;
 
 }
 
@@ -239,8 +238,6 @@
   .hero.hero-banner {
     --hero-banner-min-height: 36rem;
     --hero-banner-copy-width: 34rem;
-
-    padding: 2rem 1.5rem;
   }
 
   .hero.hero-banner .hero-banner-eyebrow {
@@ -280,9 +277,6 @@
    <= 767px
 ============================================ */
 @media (width <= 767px) {
-  .hero.hero-banner {
-    padding: 1.5rem 1rem;
-  }
 
   .hero.hero-banner .hero-banner-eyebrow {
     font-size: var(--body-font-size-s);
