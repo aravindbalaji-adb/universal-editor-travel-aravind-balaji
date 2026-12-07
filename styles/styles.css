@@ -30,7 +30,7 @@
   --mobile-breakpoint: 767px;
   --tablet-breakpoint: 1023px;
   --link-hover-color: #1d3ecf;
-  --layout-padding-inline: 4rem;
+  --layout-padding-inline: 5rem;
   /* fonts */
   --body-font-family: "Inter", arial, sans-serif;
   --heading-font-family: "Inter", arial, sans-serif;
@@ -41,13 +41,13 @@
 
 @media (width <=1023px) {
   :root {
-    --layout-padding-inline: 2rem;
+    --layout-padding-inline: 3rem;
   }
 }
 
 @media (width <=767px) {
   :root {
-    --layout-padding-inline: 1rem;
+    --layout-padding-inline: 2rem;
   }
 }
 
