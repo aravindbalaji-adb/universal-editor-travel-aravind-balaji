@@ -1,5 +1,8 @@
 import { moveFieldInstrumentation } from '../../../scripts/scripts.js';
+import { createOptimizedPicture } from '../../../scripts/aem.js';
 import { getText, createTextElement } from '../../../scripts/helper.js';
+
+const HERO_BREAKPOINTS = [{ media: '(min-width: 600px)', width: '1600' }, { width: '600' }];
 
 export const FIELD_INDEX = {
   variant: 0,
@@ -75,7 +78,10 @@ function createMedia(imageRow) {
   const sourcePicture = imageRow?.querySelector('picture') ?? null;
 
   if (sourcePicture) {
-    const picture = sourcePicture.cloneNode(true);
+    const sourceImg = sourcePicture.querySelector('img');
+    const picture = sourceImg?.src
+      ? createOptimizedPicture(sourceImg.src, '', true, HERO_BREAKPOINTS)
+      : sourcePicture.cloneNode(true);
     const image = picture.querySelector('img');
 
     configureImage(image);
