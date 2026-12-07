@@ -23,8 +23,7 @@
     "id": "cards",
     "components": [
       "card",
-      "feature-header",
-      "feature-card"
+      "feature-header"
     ]
   },
   {

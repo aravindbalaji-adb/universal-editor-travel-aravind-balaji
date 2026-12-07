@@ -2,14 +2,13 @@ import { createOptimizedPicture } from '../../../scripts/aem.js';
 import { moveInstrumentation, moveFieldInstrumentation } from '../../../scripts/scripts.js';
 import { createTextElement } from '../../../scripts/helper.js';
 
-// Cell order follows the feature-card model; imageAlt merges into the image cell
-// and linkText merges into the link cell.
+// Cell order follows the card model extended with eyebrow and link.
+// The text cell holds the title first, then the description.
 const CELL_INDEX = {
   image: 0,
-  eyebrow: 1,
-  title: 2,
-  description: 3,
-  link: 4,
+  text: 1,
+  eyebrow: 2,
+  link: 3,
 };
 
 const IMAGE_WIDTH = 750;
@@ -64,12 +63,12 @@ function createTitle(titleCell, linkCell) {
 }
 
 function buildCard(cells, tagName) {
-  const titleCell = getCell(cells, 'title');
+  const [titleCell, descriptionCell] = getCell(cells, 'text')?.children ?? [];
 
   const media = createMedia(getCell(cells, 'image'), getText(titleCell));
   const eyebrow = createText('p', 'feature-eyebrow', getCell(cells, 'eyebrow'));
   const title = createTitle(titleCell, getCell(cells, 'link'));
-  const description = createText('p', 'feature-description', getCell(cells, 'description'));
+  const description = createText('p', 'feature-description', descriptionCell);
 
   const card = document.createElement(tagName);
   card.className = 'feature-card';
@@ -109,20 +108,21 @@ function createHeader(row) {
   return header;
 }
 
-// Universal Editor sets data-aue-model on item rows; published pages only have the cell count.
-function isHeaderRow(row) {
+// Universal Editor sets data-aue-model on item rows; published pages only have the
+// header as a first row without an image.
+function isHeaderRow(row, index) {
   if (row.dataset.aueModel) return row.dataset.aueModel === 'feature-header';
-  return row.children.length === 3 || row.children.length === 4;
+  return index === 0 && !row.querySelector('picture');
 }
 
 /**
  * Renders the Feature variant of the Cards block:
- * an optional Feature Header plus a grid of Feature Cards.
+ * an optional Feature Header plus a grid of Cards.
  * @param {Element} block The cards block element
- * @param {Element[]} itemRows Feature Header and Feature Card item rows
+ * @param {Element[]} itemRows Feature Header and Card item rows
  */
 export default function decorateFeature(block, itemRows) {
-  const headerRow = itemRows.find(isHeaderRow);
+  const headerRow = itemRows.find((row, index) => isHeaderRow(row, index));
   const cardRows = itemRows.filter((row) => row !== headerRow);
   const content = [headerRow && createHeader(headerRow)];
 

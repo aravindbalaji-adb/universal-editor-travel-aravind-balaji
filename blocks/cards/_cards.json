@@ -32,21 +32,6 @@
       }
     },
     {
-      "title": "Feature Card",
-      "id": "feature-card",
-      "plugins": {
-        "xwalk": {
-          "page": {
-            "resourceType": "core/franklin/components/block/v1/block/item",
-            "template": {
-              "name": "Feature Card",
-              "model": "feature-card"
-            }
-          }
-        }
-      }
-    },
-    {
       "title": "Card",
       "id": "card",
       "plugins": {
@@ -114,48 +99,6 @@
       ]
     },
     {
-      "id": "feature-card",
-      "fields": [
-        {
-          "component": "reference",
-          "valueType": "string",
-          "name": "image",
-          "label": "Image",
-          "multi": false
-        },
-        {
-          "component": "text",
-          "valueType": "string",
-          "name": "imageAlt",
-          "label": "Image Alt Text"
-        },
-        {
-          "component": "text",
-          "valueType": "string",
-          "name": "eyebrow",
-          "label": "Eyebrow (country or region)"
-        },
-        {
-          "component": "text",
-          "valueType": "string",
-          "name": "title",
-          "label": "Feature Title"
-        },
-        {
-          "component": "text",
-          "valueType": "string",
-          "name": "description",
-          "label": "Short Description"
-        },
-        {
-          "component": "aem-content",
-          "valueType": "string",
-          "name": "link",
-          "label": "Feature Link"
-        }
-      ]
-    },
-    {
       "id": "card",
       "fields": [
         {
@@ -171,6 +114,18 @@
           "value": "",
           "label": "Text",
           "valueType": "string"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "eyebrow",
+          "label": "Eyebrow (country or region)"
+        },
+        {
+          "component": "aem-content",
+          "valueType": "string",
+          "name": "link",
+          "label": "Link"
         }
       ]
     }
@@ -180,8 +135,7 @@
       "id": "cards",
       "components": [
         "card",
-        "feature-header",
-        "feature-card"
+        "feature-header"
       ]
     }
   ]
