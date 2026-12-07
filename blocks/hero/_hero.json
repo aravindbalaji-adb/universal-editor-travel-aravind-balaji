@@ -91,7 +91,7 @@
           "component": "text",
           "valueType": "string",
           "name": "heading",
-          "label": "Banner Heading",
+          "label": "Title",
           "condition": {
             "===": [
               {
@@ -105,7 +105,7 @@
           "component": "richtext",
           "name": "description",
           "value": "",
-          "label": "Banner Description",
+          "label": "Description",
           "valueType": "string",
           "condition": {
             "===": [
