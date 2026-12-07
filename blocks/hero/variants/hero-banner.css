@@ -15,9 +15,9 @@
   --hero-banner-overlay-end: rgb(21 37 44 / 20%);
 
   position: relative;
-  margin: var(--space-0);
+  margin: var(--space-0, 0);
   overflow: hidden;
-  color: var(--color-text-inverse);
+  color: var(--color-text-inverse, #fff);
   padding: 0;
 
 }
@@ -41,8 +41,8 @@
 .hero.hero-banner .hero-banner-content-no-image {
   background:
     linear-gradient(135deg,
-      var(--color-brand-900),
-      var(--color-brand-700));
+      var(--color-brand-900, #022c22),
+      var(--color-brand-700, #065f46));
 }
 
 
@@ -55,7 +55,7 @@
   inset: 0;
   z-index: -2;
   overflow: hidden;
-  background-color: var(--color-neutral-900);
+  background-color: var(--color-neutral-900, #15252c);
 }
 
 .hero.hero-banner .hero-banner-media picture {
@@ -96,11 +96,11 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding:0 var(--layout-padding-inline) 4rem var(--layout-padding-inline)
+  padding:0 var(--layout-padding-inline, 5rem) 4rem var(--layout-padding-inline, 5rem)
 }
 
 .hero.hero-banner .hero-banner-body>* {
-  max-width: var(--hero-banner-copy-width);
+  max-width: var(--hero-banner-copy-width, 42rem);
 }
 
 
@@ -110,10 +110,10 @@
 
 .hero.hero-banner .hero-banner-eyebrow {
   margin:
-    var(--space-0) var(--space-0) var(--space-3);
-  font-size: var(--body-font-size-l);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-snug);
+    var(--space-0, 0) var(--space-0, 0) var(--space-3, 0.75rem);
+  font-size: var(--body-font-size-l, 1rem);
+  font-weight: var(--font-weight-bold, 700);
+  line-height: var(--line-height-snug, 1.35);
   letter-spacing: 0.1em;
   background: var(--color-brand-primary, #FF6D2C);
   padding: 0.25rem;
@@ -128,13 +128,13 @@
 ============================================ */
 
 .hero.hero-banner .hero-banner-heading {
-  margin: var(--space-0);
-  max-width: var(--hero-banner-copy-width);
-  color: var(--color-text-inverse);
-  font-family: var(--heading-font-family);
-  font-size: var(--heading-font-size-xxl);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-tight);
+  margin: var(--space-0, 0);
+  max-width: var(--hero-banner-copy-width, 42rem);
+  color: var(--color-text-inverse, #fff);
+  font-family: var(--heading-font-family, "Inter", arial, sans-serif);
+  font-size: var(--heading-font-size-xxl, 2.625rem);
+  font-weight: var(--font-weight-bold, 700);
+  line-height: var(--line-height-tight, 1.2);
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
@@ -146,12 +146,12 @@
 
 .hero.hero-banner .hero-banner-description {
   margin:
-    var(--space-5) var(--space-0) var(--space-0);
-  max-width: var(--hero-banner-copy-width);
-  color: var(--color-text-inverse);
-  font-size: var(--body-font-size-l);
-  font-weight: var(--font-weight-regular);
-  line-height: var(--line-height-normal);
+    var(--space-5, 1.25rem) var(--space-0, 0) var(--space-0, 0);
+  max-width: var(--hero-banner-copy-width, 42rem);
+  color: var(--color-text-inverse, #fff);
+  font-size: var(--body-font-size-l, 1rem);
+  font-weight: var(--font-weight-regular, 400);
+  line-height: var(--line-height-normal, 1.5);
   text-wrap: pretty;
 }
 
@@ -164,8 +164,8 @@
   display: flex;
   flex-flow: row wrap;
   align-items: center;
-  gap: var(--space-3);
-  margin-top: var(--space-8);
+  gap: var(--space-3, 0.75rem);
+  margin-top: var(--space-8, 2rem);
 }
 
 
@@ -174,9 +174,9 @@
 ============================================ */
 
 .hero.hero-banner .hero-banner-cta:focus-visible {
-  outline: 0.1875rem solid var(--color-focus);
+  outline: 0.1875rem solid var(--color-focus, #1769aa);
   outline-offset: 0.1875rem;
-  box-shadow: var(--shadow-focus);
+  box-shadow: var(--shadow-focus, 0 0 0 3px rgb(23 105 170 / 25%));
 }
 
 .hero.hero-banner .hero-banner-cta:any-link {
@@ -184,13 +184,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: var(--button-height-lg);
+  min-height: var(--button-height-lg, 3.25rem);
   padding:
-    var(--button-padding-y-lg) var(--button-padding-x-lg);
+    var(--button-padding-y-lg, var(--space-3, 0.75rem)) var(--button-padding-x-lg, var(--space-6, 1.5rem));
   border: 0.125rem solid transparent;
-  font-size: var(--button-font-size-lg);
-  font-weight: var(--button-font-weight);
-  line-height: var(--line-height-tight);
+  font-size: var(--button-font-size-lg, 1rem);
+  font-weight: var(--button-font-weight, 700);
+  line-height: var(--line-height-tight, 1.2);
   text-align: center;
   text-decoration: none;
   cursor: pointer;
@@ -214,11 +214,11 @@
 ============================================ */
 
 .hero.hero-banner .hero-banner-fallback {
-  margin: var(--space-0);
-  color: var(--color-text-inverse);
-  font-size: var(--body-font-size-l);
-  font-weight: var(--font-weight-regular);
-  line-height: var(--line-height-normal);
+  margin: var(--space-0, 0);
+  color: var(--color-text-inverse, #fff);
+  font-size: var(--body-font-size-l, 1rem);
+  font-weight: var(--font-weight-regular, 400);
+  line-height: var(--line-height-normal, 1.5);
 }
  
 
@@ -233,26 +233,26 @@
   }
 
   .hero.hero-banner .hero-banner-eyebrow {
-    font-size: var(--body-font-size-m);
-    line-height: var(--line-height-tight);
+    font-size: var(--body-font-size-m, 0.875rem);
+    line-height: var(--line-height-tight, 1.2);
   }
 
   .hero.hero-banner .hero-banner-heading {
-    font-size: var(--heading-font-size-l);
-    line-height: var(--line-height-tight);
+    font-size: var(--heading-font-size-l, 1.875rem);
+    line-height: var(--line-height-tight, 1.2);
   }
 
   .hero.hero-banner .hero-banner-description {
-    margin-top: var(--space-4);
-    font-size: var(--body-font-size-m);
+    margin-top: var(--space-4, 1rem);
+    font-size: var(--body-font-size-m, 0.875rem);
   }
  
   .hero.hero-banner .hero-banner-actions {
-    margin-top: var(--space-6);
+    margin-top: var(--space-6, 1.5rem);
   }
   .hero.hero-banner .hero-banner-body {
     min-height: 28rem;
-    padding:0 var(--layout-padding-inline) 3rem var(--layout-padding-inline)
+    padding:0 var(--layout-padding-inline, 5rem) 3rem var(--layout-padding-inline, 5rem)
   }
 
   .hero.hero-banner .hero-banner-cta:any-link {
@@ -271,25 +271,25 @@
 @media (width <=767px) {
 
   .hero.hero-banner .hero-banner-eyebrow {
-    font-size: var(--body-font-size-s);
-    line-height: var(--line-height-tight);
+    font-size: var(--body-font-size-s, 0.75rem);
+    line-height: var(--line-height-tight, 1.2);
   }
 
   .hero.hero-banner .hero-banner-heading {
     max-width: 100%;
-    font-size: var(--heading-font-size-xl);
-    line-height: var(--line-height-tight);
+    font-size: var(--heading-font-size-xl, 2.25rem);
+    line-height: var(--line-height-tight, 1.2);
   }
 
   .hero.hero-banner .hero-banner-description {
     max-width: 100%;
-    margin-top: var(--space-4);
-    font-size: var(--body-font-size-m);
+    margin-top: var(--space-4, 1rem);
+    font-size: var(--body-font-size-m, 0.875rem);
   }
 
   .hero.hero-banner .hero-banner-body {
     min-height: 28rem;
-    padding:0 var(--layout-padding-inline) 2.5rem var(--layout-padding-inline)
+    padding:0 var(--layout-padding-inline, 5rem) 2.5rem var(--layout-padding-inline, 5rem)
   }
 
   /*
@@ -299,9 +299,9 @@
   .hero.hero-banner .hero-banner-overlay {
     background:
       linear-gradient(0deg,
-        var(--hero-banner-overlay-start) 0%,
-        var(--hero-banner-overlay-middle) 68%,
-        var(--hero-banner-overlay-end) 100%);
+        var(--hero-banner-overlay-start, rgb(2 44 34 / 94%)) 0%,
+        var(--hero-banner-overlay-middle, rgb(21 37 44 / 70%)) 68%,
+        var(--hero-banner-overlay-end, rgb(21 37 44 / 20%)) 100%);
   }
 
   .hero.hero-banner .hero-banner-actions {
@@ -309,8 +309,8 @@
     align-items: stretch;
     width: 100%;
     max-width: 100%;
-    gap: var(--space-3);
-    margin-top: var(--space-6);
+    gap: var(--space-3, 0.75rem);
+    margin-top: var(--space-6, 1.5rem);
   }
 
   .hero.hero-banner .hero-banner-cta:any-link {

@@ -54,10 +54,10 @@
 body {
   display: none;
   margin: 0;
-  background-color: var(--background-color);
-  color: var(--text-color);
-  font-family: var(--body-font-family);
-  font-size: var(--body-font-size-m);
+  background-color: var(--background-color, #fff);
+  color: var(--text-color, #131313);
+  font-family: var(--body-font-family, "Inter", arial, sans-serif);
+  font-size: var(--body-font-size-m, 0.875rem);
   line-height: 1.6;
 }
 
@@ -66,7 +66,7 @@ body.appear {
 }
 
 header {
-  height: var(--nav-height);
+  height: var(--nav-height, 4rem);
 }
 
 header .header,
@@ -87,34 +87,34 @@ h5,
 h6 {
   margin-top: 0.8em;
   margin-bottom: 0.25em;
-  font-family: var(--heading-font-family);
+  font-family: var(--heading-font-family, "Inter", arial, sans-serif);
   font-weight: 600;
   line-height: 1.25;
   scroll-margin: 40px;
 }
 
 h1 {
-  font-size: var(--heading-font-size-xxl);
+  font-size: var(--heading-font-size-xxl, 2.625rem);
 }
 
 h2 {
-  font-size: var(--heading-font-size-xl);
+  font-size: var(--heading-font-size-xl, 2.25rem);
 }
 
 h3 {
-  font-size: var(--heading-font-size-l);
+  font-size: var(--heading-font-size-l, 1.875rem);
 }
 
 h4 {
-  font-size: var(--heading-font-size-m);
+  font-size: var(--heading-font-size-m, 1.625rem);
 }
 
 h5 {
-  font-size: var(--heading-font-size-s);
+  font-size: var(--heading-font-size-s, 22px);
 }
 
 h6 {
-  font-size: var(--heading-font-size-xs);
+  font-size: var(--heading-font-size-xs, 1.125rem);
 }
 
 p,
@@ -129,13 +129,13 @@ blockquote {
 
 code,
 pre {
-  font-size: var(--body-font-size-s);
+  font-size: var(--body-font-size-s, 0.75rem);
 }
 
 pre {
   padding: 16px;
   border-radius: 8px;
-  background-color: var(--light-color);
+  background-color: var(--light-color, #f8f8f8);
   overflow-x: auto;
   white-space: pre;
 }
@@ -153,13 +153,13 @@ button {
 
 /* links */
 a:any-link {
-  color: var(--link-color);
+  color: var(--link-color, #3b63fb);
   text-decoration: none;
   overflow-wrap: break-word;
 }
 
 a:hover {
-  color: var(--link-hover-color);
+  color: var(--link-hover-color, #1d3ecf);
   text-decoration: underline;
 }
 
@@ -197,18 +197,18 @@ button.button:disabled {
 
 a.button.primary,
 button.button.primary {
-  border-color: var(--text-color);
-  background-color: var(--text-color);
-  color: var(--background-color);
+  border-color: var(--text-color, #131313);
+  background-color: var(--text-color, #131313);
+  color: var(--background-color, #fff);
 }
 
 a.button.primary:hover,
 a.button.primary:focus-visible,
 button.button.primary:hover,
 button.button.primary:focus-visible {
-  border-color: var(--dark-color);
-  background-color: var(--dark-color);
-  color: var(--light-color);
+  border-color: var(--dark-color, #505050);
+  background-color: var(--dark-color, #505050);
+  color: var(--light-color, #f8f8f8);
 }
 
 a.button.primary[aria-disabled="true"],
@@ -217,25 +217,25 @@ a.button.primary[aria-disabled="true"]:focus-visible,
 button.button.primary:disabled,
 button.button.primary:disabled:hover,
 button.button.primary:disabled:focus-visible {
-  background-color: var(--light-color);
-  border-color: var(--light-color);
-  color: var(--dark-color);
+  background-color: var(--light-color, #f8f8f8);
+  border-color: var(--light-color, #f8f8f8);
+  color: var(--dark-color, #505050);
 }
 
 a.button.secondary,
 button.button.secondary {
-  border-color: var(--text-color);
+  border-color: var(--text-color, #131313);
   background-color: transparent;
-  color: var(--text-color);
+  color: var(--text-color, #131313);
 }
 
 a.button.secondary:hover,
 a.button.secondary:focus-visible,
 button.button.secondary:hover,
 button.button.secondary:focus-visible {
-  border-color: var(--dark-color);
-  background-color: var(--light-color);
-  color: var(--dark-color);
+  border-color: var(--dark-color, #505050);
+  background-color: var(--light-color, #f8f8f8);
+  color: var(--dark-color, #505050);
 }
 
 a.button.secondary[aria-disabled="true"],
@@ -244,25 +244,25 @@ a.button.secondary[aria-disabled="true"]:focus-visible,
 button.button.secondary:disabled,
 button.button.secondary:disabled:hover,
 button.button.secondary:disabled:focus-visible {
-  background-color: var(--light-color);
-  border-color: var(--light-color);
-  color: var(--dark-color);
+  background-color: var(--light-color, #f8f8f8);
+  border-color: var(--light-color, #f8f8f8);
+  color: var(--dark-color, #505050);
 }
 
 /* high-impact call-to-action */
 a.button.accent,
 button.button.accent {
-  border-color: var(--link-color);
-  background-color: var(--link-color);
-  color: var(--background-color);
+  border-color: var(--link-color, #3b63fb);
+  background-color: var(--link-color, #3b63fb);
+  color: var(--background-color, #fff);
 }
 
 a.button.accent:hover,
 a.button.accent:focus-visible,
 button.button.accent:hover,
 button.button.accent:focus-visible {
-  border-color: var(--link-hover-color);
-  background-color: var(--link-hover-color);
+  border-color: var(--link-hover-color, #1d3ecf);
+  background-color: var(--link-hover-color, #1d3ecf);
 }
 
 a.button.accent[aria-disabled="true"],
@@ -271,9 +271,9 @@ a.button.accent[aria-disabled="true"]:focus-visible,
 button.button.accent:disabled,
 button.button.accent:disabled:hover,
 button.button.accent:disabled:focus-visible {
-  background-color: var(--light-color);
-  border-color: var(--light-color);
-  color: var(--dark-color);
+  background-color: var(--light-color, #f8f8f8);
+  border-color: var(--light-color, #f8f8f8);
+  color: var(--dark-color, #505050);
 }
 
 main img {
@@ -317,16 +317,16 @@ main>.section:first-of-type {
 /* section metadata */
 main .section.light,
 main .section.highlight {
-  background-color: var(--light-color);
+  background-color: var(--light-color, #f8f8f8);
   margin: 0;
   padding: 40px 0;
 }
 
 main .section.light,
 main .section.overview {
-  background-color: var(--color-brand-primary);
+  background-color: var(--color-brand-primary, #d96430);
   margin: 0;
-  padding: 2rem var(--layout-padding-inline);
+  padding: 2rem var(--layout-padding-inline, 5rem);
   display: flex;
   justify-content: center;
   align-items: center;
