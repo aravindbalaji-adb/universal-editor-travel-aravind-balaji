@@ -90,7 +90,7 @@
         {
           "component": "text",
           "valueType": "string",
-          "name": "heading",
+          "name": "title",
           "label": "Title",
           "condition": {
             "===": [

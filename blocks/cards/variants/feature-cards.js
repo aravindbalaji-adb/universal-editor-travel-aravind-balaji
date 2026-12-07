@@ -26,9 +26,9 @@ export function createFeatureCard(li, cells) {
   ].filter(Boolean));
 }
 
-// Feature Header item cells: heading, subheading, view all link, view all label.
+// Feature Header item cells: title, description, view all link, view all label.
 export function createHeader(row) {
-  const [headingCell, subheadingCell, linkCell, labelCell] = row.children;
+  const [titleCell, descriptionCell, linkCell, labelCell] = row.children;
   const href = getHref(linkCell);
   const label = getText(labelCell) || getText(linkCell);
   let link = null;
@@ -43,8 +43,8 @@ export function createHeader(row) {
   const header = document.createElement('header');
   header.className = 'feature-header';
   header.append(...[
-    createText('h2', 'feature-heading', headingCell),
-    createText('p', 'feature-subheading', subheadingCell),
+    createText('h2', 'feature-heading', titleCell),
+    createText('p', 'feature-subheading', descriptionCell),
     link,
   ].filter(Boolean));
   moveInstrumentation(row, header);

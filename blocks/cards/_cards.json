@@ -75,14 +75,14 @@
         {
           "component": "text",
           "valueType": "string",
-          "name": "heading",
-          "label": "Region Heading"
+          "name": "title",
+          "label": "Title"
         },
         {
           "component": "text",
           "valueType": "string",
-          "name": "subheading",
-          "label": "Region Subheading"
+          "name": "description",
+          "label": "Description"
         },
         {
           "component": "aem-content",

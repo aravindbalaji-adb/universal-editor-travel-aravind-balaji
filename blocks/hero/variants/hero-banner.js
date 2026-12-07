@@ -6,7 +6,7 @@ export const FIELD_INDEX = {
   image: 1, // imageAlt is merged into the image cell by Universal Editor
   text: 2,
   eyebrow: 3,
-  heading: 4,
+  title: 4,
   description: 5,
   primaryCtaLabel: 6,
   primaryCtaLink: 7,
@@ -152,7 +152,7 @@ export default function decorateHeroBanner(block) {
 
     const imageRow = getRow(rows, 'image');
     const eyebrowText = getText(getRow(rows, 'eyebrow'));
-    const headingText = getText(getRow(rows, 'heading'));
+    const titleText = getText(getRow(rows, 'title'));
     const descriptionText = getText(
       getRow(rows, 'description'),
     );
@@ -194,11 +194,11 @@ export default function decorateHeroBanner(block) {
       eyebrowText,
       getRow(rows, 'eyebrow'),
     );
-    const heading = createTextElement(
+    const title = createTextElement(
       'h1',
       'hero-banner-heading',
-      headingText,
-      getRow(rows, 'heading'),
+      titleText,
+      getRow(rows, 'title'),
     );
     const description = createTextElement(
       'p',
@@ -208,7 +208,7 @@ export default function decorateHeroBanner(block) {
     );
 
     if (eyebrow) content.append(eyebrow);
-    if (heading) content.append(heading);
+    if (title) content.append(title);
     if (description) content.append(description);
 
     const actions = createActions({
@@ -224,7 +224,7 @@ export default function decorateHeroBanner(block) {
 
     const hasContent = Boolean(
       eyebrow
-      || heading
+      || title
       || description
       || actions,
     );
