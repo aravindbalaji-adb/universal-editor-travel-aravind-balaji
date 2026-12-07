@@ -331,7 +331,7 @@ main .section.overview {
   justify-content: center;
   align-items: center;
   text-align: center;
-  color: #000;
+  color: #fff;
 }
 
 main>.section.overview>div {
