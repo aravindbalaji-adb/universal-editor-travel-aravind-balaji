@@ -28,6 +28,7 @@
    margin: 0 0 1rem;
    text-transform: uppercase;
    letter-spacing: 0.05em;
+   flex: 1 1 0;
  }
 
  footer .footer .footer-links .footer-heading {
@@ -78,10 +79,6 @@
    gap: 0.625rem;
  }
 
- footer .footer .footer-links {
-   flex: 1 1 0;
- }
-
  footer .footer .footer-links .default-content-wrapper {
    display: flex;
    flex-direction: column;
@@ -103,7 +100,6 @@
 
 
  @media (width <=1023px) {
-
    footer .footer .footer-brand,
    footer .footer .footer-social,
    footer .footer .footer-copyright {

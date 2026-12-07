@@ -250,6 +250,7 @@
   .hero.hero-banner .hero-banner-actions {
     margin-top: var(--space-6, 1.5rem);
   }
+
   .hero.hero-banner .hero-banner-body {
     min-height: 28rem;
     padding:0 var(--layout-padding-inline, 5rem) 3rem var(--layout-padding-inline, 5rem)
@@ -269,7 +270,6 @@
    <= 767px
 ============================================ */
 @media (width <=767px) {
-
   .hero.hero-banner .hero-banner-eyebrow {
     font-size: var(--body-font-size-s, 0.75rem);
     line-height: var(--line-height-tight, 1.2);
