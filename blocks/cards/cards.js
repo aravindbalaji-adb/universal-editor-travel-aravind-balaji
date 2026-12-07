@@ -23,7 +23,9 @@ export default async function decorate(block) {
   itemRows.forEach((row) => {
     const li = document.createElement('li');
     moveInstrumentation(row, li);
-    while (row.firstElementChild) li.append(row.firstElementChild);
+    // Default style shows only the image and title; eyebrow, description and link are Feature-only.
+    const [image, , title] = row.children;
+    [image, title].filter(Boolean).forEach((cell) => li.append(cell));
     [...li.children].forEach((div) => {
       if (div.children.length === 1 && div.querySelector('picture')) div.className = 'cards-card-image';
       else div.className = 'cards-card-body';
