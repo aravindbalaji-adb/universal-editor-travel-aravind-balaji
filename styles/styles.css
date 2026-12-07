@@ -371,3 +371,7 @@ main>.section:has(.introductory) {
 .introductory p:not(:first-of-type) {
   color: #000;
 }
+
+.introductory .columns-wrapper{
+  margin:0;
+}
