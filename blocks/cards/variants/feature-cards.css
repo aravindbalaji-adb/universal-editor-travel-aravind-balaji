@@ -152,6 +152,7 @@ main>.section:has(.cards-wrapper)>.cards-wrapper {
 .feature .feature-card.feature-linked::after {
   content: '\2192';
   position: absolute;
+  pointer-events: none;
   right: var(--feature-padding, var(--space-4, 1rem));
   bottom: var(--feature-padding, var(--space-4, 1rem));
   font-size: var(--heading-font-size-x, 18px);
