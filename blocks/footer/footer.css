@@ -1,4 +1,4 @@
-﻿ footer .footer>div {
+ footer .footer>div {
    margin: auto;
    max-width: 1200px;
    display: flex;
@@ -8,7 +8,7 @@
 
  .footer {
    padding: 1rem var(--layout-padding-inline, 5rem);
-   border-top: 3px solid var(--color-brand-primary, #d96430);
+   border-top: 3px solid var(--color-brand-primary, #bf4a1a);
    background-color: #000;
    color: var(--color-surface, #fff)
  }
@@ -28,6 +28,10 @@
    margin: 0 0 1rem;
    text-transform: uppercase;
    letter-spacing: 0.05em;
+ }
+
+ footer .footer .footer-links .footer-heading {
+   font-size: var(--body-font-size-m,0.875rem);
  }
 
  footer .footer .footer-links ul {

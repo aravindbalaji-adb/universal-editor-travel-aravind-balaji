@@ -29,7 +29,16 @@ export default async function decorate(block) {
 
     // label link groups for assistive technology
     footer.querySelectorAll('.footer-links').forEach((group) => {
-      const heading = group.querySelector('h1, h2, h3, h4, h5, h6');
+      let heading = group.querySelector('h1, h2, h3, h4, h5, h6');
+      if (heading && heading.tagName !== 'H2') {
+        // authored h6 follows h3 content on the page, which breaks heading order
+        const h2 = document.createElement('h2');
+        h2.className = 'footer-heading';
+        [...heading.attributes].forEach(({ name, value }) => h2.setAttribute(name, value));
+        h2.append(...heading.childNodes);
+        heading.replaceWith(h2);
+        heading = h2;
+      }
       const list = group.querySelector('ul');
       if (heading && list) {
         heading.id = heading.id || `footer-${heading.textContent.trim().toLowerCase().replace(/\W+/g, '-')}`;

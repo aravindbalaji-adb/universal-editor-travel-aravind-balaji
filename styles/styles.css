@@ -114,12 +114,12 @@ h5 {
 }
 
 h6 {
-  font-size: var(--heading-font-size-xs, 1.125rem);
+  font-size: var(--heading-font-size-x, 1.125rem);
 }
 
 p,
 dl,
-ol,
+ol,   
 ul,
 pre,
 blockquote {
@@ -324,7 +324,7 @@ main .section.highlight {
 
 main .section.light,
 main .section.overview {
-  background-color: var(--color-brand-primary, #d96430);
+  background-color: var(--color-brand-primary, #bf4a1a);
   margin: 0;
   padding: 2rem var(--layout-padding-inline, 5rem);
   display: flex;

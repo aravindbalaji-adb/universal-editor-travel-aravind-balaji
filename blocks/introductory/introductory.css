@@ -50,7 +50,7 @@ main>.section:has(.introductory-wrapper)>.introductory-wrapper {
 }
 
 .introductory .introductory-text:first-child {
-  color: var(--color-brand-primary, #FF6D2C);
+  color: var(--color-brand-primary, #bf4a1a);
   font-weight: bold;
   font-size: var(--body-font-size-l, 1rem)
 }

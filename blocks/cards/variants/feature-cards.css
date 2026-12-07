@@ -115,7 +115,7 @@ main>.section:has(.cards-wrapper)>.cards-wrapper {
   margin: 0 var(--feature-offset, var(--space-12, 3rem)) 0.5rem var(--feature-padding, var(--space-4, 1rem));
   padding: 0.125rem 0.5rem;
   border-radius: var(--radius-xs, 0.25rem);
-  background-color: var(--color-brand-primary, #d96430);
+  background-color: var(--color-brand-primary, #bf4a1a);
   color: var(--feature-accent-text, var(--color-text-inverse, #fff));
   font-size: var(--body-font-size-s, 0.75rem);
   font-weight: var(--font-weight-bold, 700);

@@ -115,7 +115,7 @@
   font-weight: var(--font-weight-bold, 700);
   line-height: var(--line-height-snug, 1.35);
   letter-spacing: 0.1em;
-  background: var(--color-brand-primary, #FF6D2C);
+  background: var(--color-brand-primary, #bf4a1a);
   padding: 0.25rem;
   width: max-content;
   color: #fff;
