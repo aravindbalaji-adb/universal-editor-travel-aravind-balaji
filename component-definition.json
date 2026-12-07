@@ -114,14 +114,14 @@
           }
         },
         {
-          "title": "Feature Header",
+          "title": "Card Header",
           "id": "feature-header",
           "plugins": {
             "xwalk": {
               "page": {
                 "resourceType": "core/franklin/components/block/v1/block/item",
                 "template": {
-                  "name": "Feature Header",
+                  "name": "Card Header",
                   "model": "feature-header"
                 }
               }
