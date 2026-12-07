@@ -120,7 +120,7 @@ h6 {
 
 p,
 dl,
-ol,   
+ol,
 ul,
 pre,
 blockquote {
@@ -340,14 +340,18 @@ main>.section.overview>div {
 }
 
 
-main>.section:has(.introductory){
+main>.section:has(.introductory) {
   max-width: unset;
   margin: unset;
   padding: 0;
 }
 
-.introductory .columns-wrapper{
-  padding:0;
+.introductory {
+  padding: 0 var(--layout-padding-inline, 5rem);
+}
+
+.introductory .columns-wrapper {
+  padding: 0;
 }
 
 .introductory .columns-img-col img {
