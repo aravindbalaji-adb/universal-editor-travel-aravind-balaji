@@ -367,3 +367,7 @@ main>.section:has(.introductory) {
   font-weight: bold;
   font-size: var(--body-font-size-l, 1rem)
 }
+
+.introductory p:not(:first-of-type) {
+  color: #000;
+}
