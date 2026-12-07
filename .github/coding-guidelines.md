@@ -168,8 +168,8 @@ width: 100%;
    Validate DOM elements before accessing them.
    Handle missing author content.
    Handle failed API requests.
-   Use try/catch 
-   Avoid silently swallowing errors.
+   Use try...catch in functions with failure-prone logic, provide meaningful error handling, and prevent individual component failures from affecting the rest of the application.
+   Wrap each block's decorate(block) in try...catch so one failing block never breaks the page.   Avoid silently swallowing errors.
    Provide meaningful error messages.
    Avoid exposing sensitive information in console logs.
 10. Code Quality
