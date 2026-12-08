@@ -3,7 +3,7 @@
     {
       "title": "Text",
       "id": "text",
-      "filter": "text-rte",
+      "filter": "text",
       "plugins": {
         "xwalk": {
           "page": {
