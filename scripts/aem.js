@@ -504,13 +504,16 @@ function decorateSections(main) {
             .filter(Boolean);
 
           styles.forEach((style) => section.classList.add(style));
-        } else if (key === 'alignment') {
-          section.classList.add(toClassName(meta[key]));
         } else {
           section.dataset[toCamelCase(key)] = meta[key];
         }
       });
       sectionMeta.parentNode.remove();
+    }
+
+    // Universal Editor renders section properties as data attributes
+    if (section.dataset.alignment) {
+      section.classList.add(toClassName(section.dataset.alignment));
     }
   });
 }
