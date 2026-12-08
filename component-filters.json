@@ -49,7 +49,7 @@
       "actions": {
         "link": {
           "hideTarget": false,
-          "label": "Insert Link"
+          "label": "Custom Insert Link"
         }
       }
     }
