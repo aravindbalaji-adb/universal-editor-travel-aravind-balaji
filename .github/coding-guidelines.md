@@ -169,7 +169,7 @@ width: 100%;
    Handle missing author content.
    Handle failed API requests.
    Use try...catch in functions with failure-prone logic, provide meaningful error handling, and prevent individual component failures from affecting the rest of the application.
-   Wrap each block's decorate(block) in try...catch so one failing block never breaks the page.   Avoid silently swallowing errors.
+   Wrap each block's decorate(block) in try...catch so one failing block never breaks the page. Avoid silently swallowing errors.
    Provide meaningful error messages.
    Avoid exposing sensitive information in console logs.
 10. Code Quality
@@ -214,7 +214,9 @@ Check browser console errors.
 Run available lint commands.
 Verify keyboard accessibility.
 Validate responsive behavior.
-Check page performance. 13. AI Coding Assistant Instructions
+Check page performance. 
+
+13. AI Coding Assistant Instructions
 
 When generating or modifying code:
 
@@ -248,7 +250,9 @@ No unused imports or variables.
 No inline styles unless explicitly justified.
 No accessibility violations knowingly introduced.
 No breaking existing functionality.
-No unnecessary changes to unrelated files. 15. Definition of Done
+No unnecessary changes to unrelated files. 
+
+15. Definition of Done
 
 A task is considered complete only when:
 
