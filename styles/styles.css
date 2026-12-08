@@ -339,12 +339,16 @@ main>.section.overview>div {
   padding: 0;
 }
 
-main .section.introductory.left .columns > div {
+main .section.introductory.left .columns>div {
+  display: flex;
   flex-direction: row;
+  flex-wrap: wrap;
 }
 
-main .section.introductory.right .columns > div {
+main .section.introductory.right .columns>div {
+  display: flex;
   flex-direction: row-reverse;
+  flex-wrap: wrap;
 }
 
 main>.section:has(.introductory) {
@@ -379,6 +383,6 @@ main>.section:has(.introductory) {
   color: #000;
 }
 
-.introductory .columns-wrapper{
-  margin:0;
+.introductory .columns-wrapper {
+  margin: 0;
 }
