@@ -6,6 +6,16 @@ export default function decorate(block) {
     // setup image columns
     [...block.children].forEach((row) => {
       [...row.children].forEach((col) => {
+        // eyebrow h6 skips heading levels, so render it as a paragraph
+        col.querySelectorAll('h6').forEach((h6) => {
+          const p = document.createElement('p');
+          p.className = 'columns-eyebrow';
+          [...h6.attributes].forEach(({ name, value }) => {
+            if (name !== 'id') p.setAttribute(name, value);
+          });
+          p.append(...h6.childNodes);
+          h6.replaceWith(p);
+        });
         const pic = col.querySelector('picture');
         if (pic) {
           const picWrapper = pic.closest('div');

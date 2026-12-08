@@ -396,7 +396,8 @@ main>.section:has(.introductory) {
     object-fit: cover;
 }
 
-.introductory h6 {
+.introductory h6,
+.introductory .columns-eyebrow {
     color: var(--color-brand-primary, #bf4a1a);
     font-weight: bold;
     font-size: var(--body-font-size-l, 1rem);
