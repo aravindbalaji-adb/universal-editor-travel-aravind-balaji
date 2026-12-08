@@ -124,6 +124,19 @@ export function decorateButtons(main) {
 }
 
 /**
+ * Opens links in a new tab when the author appends #_blank to the URL.
+ * Edge Delivery drops the authored target attribute, so the URL carries the choice.
+ * @param {HTMLElement} main The main container element
+ */
+export function decorateNewTabLinks(main) {
+  main.querySelectorAll('a[href$="#_blank"]').forEach((a) => {
+    a.href = a.href.replace(/#_blank$/, '');
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+  });
+}
+
+/**
  * Decorates the main element.
  * @param {Element} main The main element
  */
@@ -134,6 +147,7 @@ export function decorateMain(main) {
   decorateSections(main);
   decorateBlocks(main);
   decorateButtons(main);
+  decorateNewTabLinks(main);
 }
 
 /**
