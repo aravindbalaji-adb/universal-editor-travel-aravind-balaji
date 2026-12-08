@@ -29,20 +29,8 @@
     "components": ["text", "image", "button", "title"]
   },
   {
-    "id": "text",
-    "components": [],
-    "rte": {
-      "actions": {
-        "link": {
-          "hideTarget": false,
-          "label": "Insert Link"
-        }
-      }
-    }
-  },
-  {
-    "id": "richtext",
-    "components": ["richtext"],
+    "id": "text-rte",
+    "components": ["text"],
     "rte": {
       "actions": {
         "link": {
@@ -52,5 +40,4 @@
       }
     }
   }
-
 ]

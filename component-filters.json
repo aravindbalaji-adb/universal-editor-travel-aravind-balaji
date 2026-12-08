@@ -41,21 +41,9 @@
     ]
   },
   {
-    "id": "text",
-    "components": [],
-    "rte": {
-      "actions": {
-        "link": {
-          "hideTarget": false,
-          "label": "Insert Link"
-        }
-      }
-    }
-  },
-  {
-    "id": "richtext",
+    "id": "text-rte",
     "components": [
-      "richtext"
+      "text"
     ],
     "rte": {
       "actions": {
