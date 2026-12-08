@@ -41,10 +41,8 @@
     ]
   },
   {
-    "id": "text-rte",
-    "components": [
-      "text"
-    ],
+    "id": "text",
+    "components": [],
     "rte": {
       "actions": {
         "link": {
