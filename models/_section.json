@@ -37,10 +37,21 @@
             {
               "name": "Overview",
               "value": "overview"
+            }
+          ]
+        },
+        {
+          "component": "multiselect",
+          "name": "alignment",
+          "label": "Alignment",
+          "options": [
+            {
+              "name": "Left",
+              "value": "left"
             },
             {
-              "name": "Introductory",
-              "value": "introductory"
+              "name": "Right",
+              "value": "right"
             }
           ]
         }
