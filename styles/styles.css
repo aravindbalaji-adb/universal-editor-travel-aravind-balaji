@@ -396,12 +396,9 @@ main>.section:has(.introductory) {
     object-fit: cover;
 }
 
-.introductory p:first-child {
+.introductory h6 {
     color: var(--color-brand-primary, #bf4a1a);
     font-weight: bold;
     font-size: var(--body-font-size-l, 1rem);
 }
-
-.introductory p:not(:first-of-type) {
-    color: #000;
-}
+ 
