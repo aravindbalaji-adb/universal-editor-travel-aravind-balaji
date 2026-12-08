@@ -41,9 +41,9 @@
     ]
   },
   {
-    "id": "text-rte",
+    "id": "richtext",
     "components": [
-      "text"
+      "richtext"
     ],
     "rte": {
       "actions": {
