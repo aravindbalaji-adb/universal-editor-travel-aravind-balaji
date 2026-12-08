@@ -480,51 +480,6 @@
         }
       }
     ]
-  },
-  {
-    "id": "header",
-    "fields": [
-      {
-        "component": "reference",
-        "valueType": "string",
-        "name": "logo",
-        "label": "Logo Image",
-        "multi": false
-      },
-      {
-        "component": "text",
-        "valueType": "string",
-        "name": "logoAlt",
-        "label": "Logo Alt Text"
-      },
-      {
-        "component": "text",
-        "valueType": "string",
-        "name": "brandName",
-        "label": "Brand Text"
-      },
-      {
-        "component": "aem-content",
-        "valueType": "string",
-        "name": "logoLink",
-        "label": "Logo Link",
-        "value": "/",
-        "validation": {
-          "rootPath": "/content"
-        }
-      },
-      {
-        "component": "text",
-        "valueType": "string",
-        "name": "actionLinkText",
-        "label": "Action Label"
-      },
-      {
-        "component": "aem-content",
-        "valueType": "string",
-        "name": "actionLink",
-        "label": "Action Link"
-      }
-    ]
   }
+
 ]
