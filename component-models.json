@@ -144,6 +144,10 @@
           {
             "name": "Introductory",
             "value": "introductory"
+          },
+          {
+            "name": "Dark",
+            "value": "dark"
           }
         ]
       },

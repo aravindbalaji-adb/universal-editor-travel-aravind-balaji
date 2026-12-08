@@ -141,7 +141,7 @@ pre {
     white-space: pre;
 }
 
-main > div {
+main>div {
     margin: 40px 16px;
 }
 
@@ -295,22 +295,22 @@ main img {
 }
 
 /* sections */
-main > .section {
+main>.section {
     margin: 40px 0;
 }
 
-main > .section > div {
+main>.section>div {
     max-width: 1200px;
     margin: auto;
     padding: 0 24px;
 }
 
-main > .section:first-of-type {
+main>.section:first-of-type {
     margin-top: 0;
 }
 
 @media (width >=900px) {
-    main > .section > div {
+    main>.section>div {
         padding: 0 32px;
     }
 }
@@ -335,33 +335,45 @@ main .section.overview {
     color: #fff;
 }
 
-main > .section.overview > div {
+main .section.light,
+main .section.dark {
+    background-color: #000;
+    margin: 0;
+    padding: 2rem var(--layout-padding-inline, 5rem);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+}
+
+main>.section.overview>div {
     padding: 0;
 }
 
-main .section.introductory.left .columns > div {
+main .section.introductory.left .columns>div {
     display: flex;
     flex-flow: row wrap;
 }
 
-main .section.introductory.right .columns > div {
+main .section.introductory.right .columns>div {
     display: flex;
     flex-flow: row-reverse wrap;
 }
 
 @media (width <=767px) {
-    main .section.introductory.right .columns > div > .columns-img-col {
+    main .section.introductory.right .columns>div>.columns-img-col {
         order: 2;
     }
 }
 
 @media (width <=1023px) {
-    main .section.introductory.right .columns > div > .columns-img-col {
+    main .section.introductory.right .columns>div>.columns-img-col {
         order: 2;
     }
 }
 
-main > .section:has(.introductory) {
+main>.section:has(.introductory) {
     max-width: unset;
     margin: unset;
     padding: 0;
