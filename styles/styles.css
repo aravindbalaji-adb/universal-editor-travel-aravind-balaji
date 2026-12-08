@@ -341,14 +341,12 @@ main>.section.overview>div {
 
 main .section.introductory.left .columns>div {
   display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
+  flex-flow: row wrap;
 }
 
 main .section.introductory.right .columns>div {
   display: flex;
-  flex-direction: row-reverse;
-  flex-wrap: wrap;
+  flex-flow: row-reverse wrap;
 }
 
 main>.section:has(.introductory) {
@@ -363,6 +361,7 @@ main>.section:has(.introductory) {
 
 .introductory .columns-wrapper {
   padding: 0;
+  margin: 0;
 }
 
 .introductory .columns-img-col img {
@@ -381,8 +380,4 @@ main>.section:has(.introductory) {
 
 .introductory p:not(:first-of-type) {
   color: #000;
-}
-
-.introductory .columns-wrapper {
-  margin: 0;
 }
