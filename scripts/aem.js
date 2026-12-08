@@ -17,7 +17,7 @@ function sampleRUM(checkpoint, data) {
   try {
     window.hlx = window.hlx || {};
     if (!window.hlx.rum || !window.hlx.rum.collector) {
-      sampleRUM.enhance = () => {};
+      sampleRUM.enhance = () => { };
       const params = new URLSearchParams(window.location.search);
       const { currentScript } = document;
       const rate = params.get('rum')
@@ -498,11 +498,14 @@ function decorateSections(main) {
       const meta = readBlockConfig(sectionMeta);
       Object.keys(meta).forEach((key) => {
         if (key === 'style') {
-          const styles = meta.style
+          const styles = meta[key]
             .split(',')
-            .filter((style) => style)
-            .map((style) => toClassName(style.trim()));
+            .map((style) => toClassName(style.trim()))
+            .filter(Boolean);
+
           styles.forEach((style) => section.classList.add(style));
+        } else if (key === 'alignment') {
+          section.classList.add(toClassName(meta[key]));
         } else {
           section.dataset[toCamelCase(key)] = meta[key];
         }
