@@ -339,18 +339,13 @@ main>.section.overview>div {
   padding: 0;
 }
 
-main .section.introductory.left {
-  display: flex;
-  text-align: left;
-  justify-content: flex-start;
+main .section.introductory.left .columns > div {
+  flex-direction: row;
 }
 
-main .section.introductory.right {
-  display: flex;
-  text-align: right;
-  justify-content: flex-end;
+main .section.introductory.right .columns > div {
+  flex-direction: row-reverse;
 }
-
 
 main>.section:has(.introductory) {
   max-width: unset;
