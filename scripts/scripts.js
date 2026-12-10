@@ -124,13 +124,20 @@ export function decorateButtons(main) {
 }
 
 /**
- * Opens links in a new tab when the author appends #_blank to the URL.
- * Edge Delivery drops the authored target attribute, so the URL carries the choice.
+ * Opens links in a new tab when the author appends #_blank to the URL
+ * or ends the link title with [new tab].
+ * Edge Delivery drops the authored target attribute, so the URL or title carries the choice.
  * @param {HTMLElement} main The main container element
  */
+const NEW_TAB_TITLE = /\s*\[new tab\]\s*$/i;
+
 export function decorateNewTabLinks(main) {
-  main.querySelectorAll('a[href$="#_blank"]').forEach((a) => {
-    a.href = a.href.replace(/#_blank$/, '');
+  main.querySelectorAll('a[href]').forEach((a) => {
+    const hasHash = a.getAttribute('href').endsWith('#_blank');
+    const hasTitle = NEW_TAB_TITLE.test(a.title);
+    if (!hasHash && !hasTitle) return;
+    if (hasHash) a.href = a.href.replace(/#_blank$/, '');
+    if (hasTitle) a.title = a.title.replace(NEW_TAB_TITLE, '');
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
   });
