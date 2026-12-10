@@ -134,6 +134,7 @@ const NEW_TAB_TITLE = /\s*\[new tab\]\s*$/i;
 export function decorateNewTabLinks(main) {
   main.querySelectorAll('a[href]').forEach((a) => {
     const hasHash = a.getAttribute('href').endsWith('#_blank');
+    console.log("hasHash: ", hasHash);
     const hasTitle = NEW_TAB_TITLE.test(a.title);
     if (!hasHash && !hasTitle) return;
     if (hasHash) a.href = a.href.replace(/#_blank$/, '');
