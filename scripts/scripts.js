@@ -155,7 +155,7 @@ export function decorateMain(main) {
   decorateSections(main);
   decorateBlocks(main);
   decorateButtons(main);
-  // decorateNewTabLinks(main);
+  decorateNewTabLinks(main);
 }
 
 /**
