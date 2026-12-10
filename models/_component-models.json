@@ -483,6 +483,7 @@
   },
   {
     "id": "text",
+    "fields": [],
     "components": ["text"],
     "rte": {
       "actions": {
