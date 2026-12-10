@@ -480,5 +480,19 @@
         }
       }
     ]
+  },
+  {
+    "id": "text",
+    "components": [
+      "text"
+    ],
+    "rte": {
+      "actions": {
+        "link": {
+          "hideTarget": false,
+          "label": "Custom Insert Link"
+        }
+      }
+    }
   }
 ]
