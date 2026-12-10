@@ -129,21 +129,13 @@ export function decorateButtons(main) {
  * Edge Delivery drops the authored target attribute, so the URL or title carries the choice.
  * @param {HTMLElement} main The main container element
  */
-const NEW_TAB_TITLE = /\s*\[new tab\]\s*$/i;
-
-export function decorateNewTabLinks(main) {
-  main.querySelectorAll('a[href]').forEach((a) => {
-    const hasHash = a.getAttribute('href').endsWith('#_blank');
-    console.log("hasHash: ", hasHash);
-    const hasTitle = NEW_TAB_TITLE.test(a.title);
-    if (!hasHash && !hasTitle) return;
-    if (hasHash) a.href = a.href.replace(/#_blank$/, '');
-    if (hasTitle) a.title = a.title.replace(NEW_TAB_TITLE, '');
+function decorateNewTabLinks(main) {
+  main.querySelectorAll('a[href$="#_blank"]').forEach((a) => {
+    a.href = a.href.replace(/#_blank$/, '');
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
   });
 }
-
 /**
  * Decorates the main element.
  * @param {Element} main The main element
