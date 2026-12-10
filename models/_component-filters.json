@@ -34,7 +34,7 @@
     "rte": {
       "actions": {
         "link": {
-          "hideTarget": true,
+          "hideTarget": false,
           "label": "Custom Insert Link"
         }
       }
