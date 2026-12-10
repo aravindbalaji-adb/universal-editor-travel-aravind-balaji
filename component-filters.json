@@ -46,6 +46,12 @@
       "text"
     ],
     "rte": {
+      "toolbar": {
+        "insert": [
+          "link",
+          "unlink"
+        ]
+      },
       "actions": {
         "link": {
           "hideTarget": false,
